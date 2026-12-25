@@ -1076,12 +1076,39 @@ const OMAPS={};
     dune:[[GE.sph(1),M2.tentS,0,0,0]],blockb:[[new THREE.BoxGeometry(1,1,1),M2.conc,0,.5,0]]};
   const KR={pine:.45,spine:.45,oak:.55,cactus:.42,rock:.95,irock:.95,srock:.95,mrock:.95};
   const STY={wall:{h:[4.2,4.2],t:.6},hedge:{h:[2.2,2.7],t:1.2},cliff:{h:[3.6,6],t:1.6},wood:{h:[3.2,3.8],t:.5},ice:{h:[3.4,5],t:1.4},bulk:{h:[4,4.6],t:.8},water:{t:6}};
+  // ---------- texture splatting: cuatro capas de textura mezcladas por un mapa de pesos (ruido) y un camino que serpentea por el mapa ----------
+  // capas por entorno: colores de la rampa de ruido y tipo de mapa de normales; la capa 0 es la textura base del entorno
+  const SPLC={forest:{l:[[[[110,88,60],[138,114,80],[160,138,102]],'dirt'],[[[70,56,34],[92,74,44],[112,92,56]],'berm'],[[[92,92,88],[120,120,114],[148,146,138]],'conc']]},
+    snow:{l:[[[[170,180,194],[196,206,218],[216,224,234]],'dirt'],[[[150,180,208],[178,204,226],[200,222,238]],'g_snow'],[[[96,100,108],[124,128,136],[150,154,162]],'conc']]},
+    desert:{l:[[[[150,118,80],[176,142,98],[196,162,116]],'dirt'],[[[104,84,64],[128,104,78],[150,124,94]],'berm'],[[[222,208,176],[236,224,196],[246,238,214]],'g_snow']]},
+    moon:{l:[[[[60,60,66],[84,84,90],[104,104,110]],'g_moon'],[[[150,150,156],[176,176,182],[198,198,204]],'g_snow'],[[[96,92,90],[118,114,110],[140,136,132]],'conc']]},
+    estate:{l:[[[[150,142,124],[176,168,148],[198,190,170]],'conc'],[[[48,76,36],[68,100,46],[90,120,60]],'grass'],[[[96,74,52],[120,94,66],[142,116,82]],'dirt']]},
+    city:{l:[[[[128,128,130],[150,150,152],[170,170,172]],'conc'],[[[48,50,54],[64,66,70],[82,84,88]],'g_city'],[[[88,96,70],[108,118,86],[128,138,100]],'dirt']]},
+    fort:{l:[[[[110,92,66],[134,114,82],[156,136,100]],'dirt'],[[[62,88,42],[88,114,56],[112,134,72]],'grass'],[[[72,60,44],[92,78,58],[112,98,72]],'berm']]}};
+  const SPLN={forest:'g_forest',snow:'g_snow',desert:'g_desert',moon:'g_moon',estate:'g_estate',city:'g_city',fort:'g_fort'};
+  const splatMat=(th,gt,PW,PD,cx,Z,hd)=>{const C=SPLC[th];if(!C)return mat({map:gt,roughness:1,vertexColors:true});
+    const T=[gt,...C.l.map(l=>ntex(l[0],6,1))],N=[nmFor(SPLN[th],1),...C.l.map(l=>nmFor(l[1],1))];
+    // mapa de pesos: R base · G capa 1 · B capa 2 · A capa 3 (ruido de distinta escala; las capas 2 y 3 aparecen en manchas)
+    const q=128,dt=new Uint8Array(q*q*4),k=(cx*.37+Z*.11)%97,sm=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)};   // DataTexture: un canvas premultiplicaría el alfa y perdería los pesos
+    for(let y=0;y<q;y++)for(let x=0;x<q;x++){const u=x/q*PW/36,v=y/q*PD/36,n1=NZ.fbm(u+k,v+k*.5,4,0),n2=NZ.fbm(u*1.9+30+k,v*1.9+11,3,0),n3=NZ.fbm(u*1.4+70,v*1.4+k,3,0);
+      const g1=sm(.05,.4,n1)*.9,g2=sm(.1,.45,n2),g3=sm(.2,.5,n3),i=(y*q+x)*4;dt[i]=Math.max(.02,1-Math.max(g1,g2,g3)*.9)*255;dt[i+1]=g1*255;dt[i+2]=g2*255;dt[i+3]=g3*255}
+    const sp=new THREE.DataTexture(dt,q,q,THREE.RGBAFormat);sp.minFilter=sp.magFilter=THREE.LinearFilter;sp.wrapS=sp.wrapT=THREE.ClampToEdgeWrapping;sp.needsUpdate=true;
+    const m=new THREE.MeshStandardMaterial({roughness:1,vertexColors:true,normalMap:N[0]});m.normalScale.set(.8,.8);
+    m.onBeforeCompile=sh=>{const U=sh.uniforms;U.tSplat={value:sp};U.uRep={value:new THREE.Vector2(PW/8,PD/8)};U.uOrg={value:new THREE.Vector4(cx-PW/2,Z+PD/2,PW,PD)};U.uPath={value:new THREE.Vector2(cx,Z)};U.uHd={value:hd};
+      T.forEach((t,i)=>{U['t'+i]={value:t};U['n'+i]={value:N[i]}});
+      const pars='varying vec2 vSp;';sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+pars).replace('#include <uv_vertex>','#include <uv_vertex>\nvSp=uv;');
+      const wt='vec4 sw=texture2D(tSplat,vSp);{float px=uOrg.x+vSp.x*uOrg.z,pz=uOrg.y-vSp.y*uOrg.w;float cl=sin(pz*.045)*9.+sin(pz*.017+1.3)*6.;float pa=(1.-smoothstep(1.3,3.4,abs(px-(uPath.x+cl))))*step(abs(pz-uPath.y),uHd);sw.g=max(sw.g,pa);sw.rba*=1.-pa;}sw/=max(sw.r+sw.g+sw.b+sw.a,.001);vec2 suv=vSp*uRep;';
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+pars+'\nuniform sampler2D tSplat,t0,t1,t2,t3,n0,n1,n2,n3;uniform vec2 uRep,uPath;uniform vec4 uOrg;uniform float uHd;')
+        .replace('#include <map_fragment>',wt+'diffuseColor.rgb*=texture2D(t0,suv).rgb*sw.r+texture2D(t1,suv*.93).rgb*sw.g+texture2D(t2,suv*1.11).rgb*sw.b+texture2D(t3,suv*.87).rgb*sw.a;')
+        .replace('#include <normal_fragment_maps>','{'+wt+'vec3 mapN=(texture2D(n0,suv).xyz*sw.r+texture2D(n1,suv*.93).xyz*sw.g+texture2D(n2,suv*1.11).xyz*sw.b+texture2D(n3,suv*.87).xyz*sw.a)*2.-1.;mapN.xy*=normalScale;normal=normalize(tbn*mapN);}')
+        };
+    m.customProgramCacheKey=()=>'splat';return m};
   const omap=(id,cx,Z,w,d,o)=>{
     const th=o.th,cov=[],doors=[],ins={},air=[],R=LC(o.seed||7),wh=o.wh||8,hw=w/2,hd=d/2,X=x=>cx+x,Y=z=>Z+z,kz=[],B=(a,h,b,m,x,y,z,ns)=>box(a,h,b,m,X(x),y,Y(z),null,ns),space=th==='moon';
     const gt=GT[th];
     const gg=new THREE.PlaneGeometry(w+300,d+300,90,90),pp=gg.attributes.position,vc=new Float32Array(pp.count*3),TT={forest:[.95,1.06,.9],snow:[.97,.99,1.05],desert:[1.06,1,.9],moon:[1,1,1.03],estate:[.96,1.05,.92],city:[1,1,1.03],fort:[1.04,1,.95]}[th]||[1,1,1];
     for(let i=0;i<pp.count;i++){const n=NZ.fbm((pp.getX(i)+cx)/55+7,(pp.getY(i)+Z)/55+3,4,0),k=.76+.42*(n*.95+.5);vc[i*3]=k*TT[0];vc[i*3+1]=k*TT[1];vc[i*3+2]=k*TT[2]}gg.setAttribute('color',new THREE.BufferAttribute(vc,3));
-    const gr=new THREE.Mesh(gg,mat({map:gt,roughness:1,vertexColors:true}));gr.rotation.x=-PI/2;gr.position.set(cx,.02,Z);gr.receiveShadow=true;scene.add(gr);
+    const gr=new THREE.Mesh(gg,splatMat(th,gt,w+300,d+300,cx,Z,hd));gr.rotation.x=-PI/2;gr.position.set(cx,.02,Z);gr.receiveShadow=true;scene.add(gr);
     const blk=(x,z,r,tall)=>cov.push({cx:X(x),cz:Y(z),r,tall:tall!==false}),rect=(x0,x1,z0,z1,tall)=>{const c={x0:X(x0),x1:X(x1),z0:Y(z0),z1:Y(z1),tall:tall!==false};cov.push(c);return c};
     const hit=(x,z,m)=>{const a=X(x),b=Y(z);for(const c of cov){if(c.off)continue;if(c.r){const dx=a-c.cx,dz=b-c.cz,q=c.r+m;if(dx*dx+dz*dz<q*q)return true}else if(a>c.x0-m&&a<c.x1+m&&b>c.z0-m&&b<c.z1+m)return true}return false};
     const kept=(x,z)=>(o.inside&&!o.inside(x,z))||kz.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3]);
