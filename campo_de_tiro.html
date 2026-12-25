@@ -591,9 +591,9 @@ const ntex=(cols,sc,rx,o,ry)=>{o=o||{};const T=ctex(128,(g,q)=>{const im=g.creat
     const f=NZ.fbm(x/q*sc*8+3,y/q*sc*8+5,1,sc*8)*(o.grain==null?.13:o.grain),c=nramp(cols,n+f),i=(y*q+x)*4;im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=255}
     g.putImageData(im,0,0);if(o.after)o.after(g,q)},rx,ry);if(o.nmk)T.userData.nm=nmFor(o.nmk,rx,ry||rx);return T};
 // mapas de normales: se parte de un campo de altura periódico (fBm), se derivan las pendientes y se codifican como color; cada tipo se genera una sola vez y se clona con su repetición
-const NMH={conc:(u,v)=>NZ.fbm(u*10,v*10,4,10)*.5+.5+NZ.fbm(u*60,v*60,2,60)*.12,floor:(u,v)=>{const g=Math.max(Math.abs((u*4%1)-.5),Math.abs((v*4%1)-.5));return NZ.fbm(u*16,v*16,3,16)*.25+.5-(g>.47?.35:0)},
-  wood:(u,v)=>NZ.fbm(u*3,v*48,3,3)*.5+.5+(((u*8)%1)<.04?-.4:0),metal:(u,v)=>NZ.fbm(u*2,v*24,2,2)*.5+.5,grass:(u,v)=>NZ.fbm(u*24,v*24,5,24)*.5+.5,dirt:(u,v)=>NZ.fbm(u*14,v*14,5,14)*.5+.5,berm:(u,v)=>NZ.fbm(u*14,v*14,5,14)*.5+.5,
-  g_forest:(u,v)=>NZ.fbm(u*24,v*24,5,24)*.5+.5,g_snow:(u,v)=>NZ.fbm(u*8,v*8,3,8)*.5+.5,g_desert:(u,v)=>1-Math.abs(NZ.fbm(u*10,v*10,4,10))*2.2,g_moon:(u,v)=>NZ.fbm(u*16,v*16,5,16)*.5+.5,g_estate:(u,v)=>NZ.fbm(u*24,v*24,5,24)*.5+.5,g_city:(u,v)=>NZ.fbm(u*32,v*32,4,32)*.5+.5,g_fort:(u,v)=>{const g=Math.max(Math.abs((u*8%1)-.5),Math.abs((v*8%1)-.5));return NZ.fbm(u*16,v*16,3,16)*.4+.5-(g>.46?.3:0)}},
+const NMH={conc:(u,v)=>NZ.fbm(u*10,v*10,4,10)*.5+.5+NZ.fbm(u*60,v*60,2,60)*.12,floor:(u,v)=>{const g=Math.max(Math.abs((u*4%1)-.5),Math.abs((v*4%1)-.5));return NZ.fbm(u*16,v*16,3,16)*.25+.5-(g>.47?.1:0)},
+  wood:(u,v)=>NZ.fbm(u*3,v*48,3,3)*.5+.5+(((u*8)%1)<.04?-.12:0),metal:(u,v)=>NZ.fbm(u*2,v*24,2,2)*.5+.5,grass:(u,v)=>NZ.fbm(u*24,v*24,5,24)*.5+.5,dirt:(u,v)=>NZ.fbm(u*14,v*14,5,14)*.5+.5,berm:(u,v)=>NZ.fbm(u*14,v*14,5,14)*.5+.5,
+  g_forest:(u,v)=>NZ.fbm(u*24,v*24,5,24)*.5+.5,g_snow:(u,v)=>NZ.fbm(u*8,v*8,3,8)*.5+.5,g_desert:(u,v)=>1-Math.abs(NZ.fbm(u*10,v*10,4,10))*2.2,g_moon:(u,v)=>NZ.fbm(u*16,v*16,5,16)*.5+.5,g_estate:(u,v)=>NZ.fbm(u*24,v*24,5,24)*.5+.5,g_city:(u,v)=>NZ.fbm(u*32,v*32,4,32)*.5+.5,g_fort:(u,v)=>{const g=Math.max(Math.abs((u*8%1)-.5),Math.abs((v*8%1)-.5));return NZ.fbm(u*16,v*16,3,16)*.4+.5-(g>.46?.1:0)}},
   NMS={conc:10,floor:14,wood:12,metal:2,grass:16,dirt:14,berm:14,g_forest:10,g_snow:6,g_desert:12,g_moon:16,g_estate:10,g_city:6,g_fort:14},NMK={};
 const nmFor=(k,rx,ry)=>{let b=NMK[k];if(!b){const q=128,m1=q-1,h=new Float32Array(q*q),H=NMH[k]||NMH.conc,st=(NMS[k]||10)*q/256;for(let y=0;y<q;y++)for(let x=0;x<q;x++)h[y*q+x]=H(x/q,y/q);
     const cv=document.createElement('canvas');cv.width=cv.height=q;const g=cv.getContext('2d'),im=g.createImageData(q,q);
@@ -602,10 +602,10 @@ const nmFor=(k,rx,ry)=>{let b=NMK[k];if(!b){const q=128,m1=q-1,h=new Float32Arra
   const t=b.clone();t.needsUpdate=true;t.repeat.set(rx||1,ry||rx||1);return t};
 const TX={
  conc:(rx,ry)=>ctex(256,(g,s)=>{g.fillStyle='#8d8f8a';g.fillRect(0,0,s,s);speck(g,s,5000,70,3,44,62,2);for(let i=0;i<7;i++){g.fillStyle='#0000000d';g.beginPath();g.ellipse(rnd()*s,rnd()*s,20+rnd()*50,10+rnd()*30,rnd()*3,0,7);g.fill()}
-   g.strokeStyle='#00000022';g.lineWidth=1;g.strokeRect(0,0,s,s)},rx,ry),
- floor:(rx,ry)=>ctex(256,(g,s)=>{g.fillStyle='#6f716d';g.fillRect(0,0,s,s);speck(g,s,6000,70,3,34,50,2);g.strokeStyle='#00000035';g.lineWidth=2;g.strokeRect(0,0,s,s)},rx,ry),
- wood:(rx,ry)=>ctex(256,(g,s)=>{g.fillStyle='#6d4c2c';g.fillRect(0,0,s,s);for(let y=0;y<s;y+=2){g.fillStyle=`hsl(28,${35+rnd()*12}%,${22+rnd()*12}%)`;g.fillRect(0,y,s,2)}g.fillStyle='#00000040';for(let x=0;x<s;x+=64)g.fillRect(x,0,2,s)},rx,ry),
- metal:(rx,ry)=>ctex(128,(g,s)=>{g.fillStyle='#4a4e50';g.fillRect(0,0,s,s);for(let y=0;y<s;y++){g.fillStyle=`hsl(200,4%,${26+rnd()*10}%)`;g.fillRect(0,y,s,1)}},rx,ry),
+   },rx,ry),
+ floor:(rx,ry)=>ctex(256,(g,s)=>{g.fillStyle='#6f716d';g.fillRect(0,0,s,s);speck(g,s,6000,70,3,34,50,2)},rx,ry),
+ wood:(rx,ry)=>ctex(256,(g,s)=>{g.fillStyle='#6d4c2c';g.fillRect(0,0,s,s);for(let y=0;y<s;y+=2){g.fillStyle=`hsl(28,${38+rnd()*8}%,${26+rnd()*6}%)`;g.fillRect(0,y,s,2)}},rx,ry),
+ metal:(rx,ry)=>ctex(128,(g,s)=>{g.fillStyle='#4a4e50';g.fillRect(0,0,s,s);for(let y=0;y<s;y++){g.fillStyle=`hsl(200,4%,${28+rnd()*5}%)`;g.fillRect(0,y,s,1)}},rx,ry),
  grass:(rx)=>ntex([[58,80,40],[86,106,54],[112,130,70],[128,138,80]],8,rx),
  dirt:(rx,ry)=>ntex([[126,106,74],[152,132,96],[176,156,120]],7,rx,null,ry),
  berm:(rx,ry)=>ntex([[88,74,50],[114,98,66],[136,120,84]],7,rx,null,ry)};
@@ -1081,7 +1081,7 @@ const OMAPS={};
     desert:ntex([[190,152,94],[212,180,118],[232,208,152]],7,42,{ridge:1,oct:4,nmk:'g_desert',after:(g,q)=>{for(let y=0;y<q;y+=10){g.strokeStyle='rgba(120,80,30,.13)';g.beginPath();g.moveTo(0,y);for(let x=0;x<=q;x+=16)g.lineTo(x,y+Math.sin(x*.1+y)*3);g.stroke()}}}),
     estate:nt([[66,98,44],[94,130,58],[124,148,80]],7,42,(g,q)=>{for(let i=0;i<40;i++){g.fillStyle='rgba(150,130,90,.25)';g.fillRect(rnd()*q,rnd()*q,10+rnd()*20,3)}},'estate'),
     city:nt([[76,78,82],[102,104,108],[126,126,130]],8,42,(g,q)=>{g.strokeStyle='rgba(0,0,0,.25)';for(let i=0;i<6;i++){g.beginPath();g.moveTo(rnd()*q,0);g.lineTo(rnd()*q,q);g.stroke()}},'city'),
-    fort:nt([[112,104,90],[140,132,116],[164,156,140]],6,42,(g,q)=>{for(let y=0;y<q;y+=32)for(let x=((y/32)%2)*16;x<q;x+=32){g.strokeStyle='rgba(0,0,0,.25)';g.strokeRect(x,y,32,32)}},'fort'),
+    fort:nt([[112,104,90],[140,132,116],[164,156,140]],6,42,(g,q)=>{for(let y=0;y<q;y+=32)for(let x=((y/32)%2)*16;x<q;x+=32){g.strokeStyle='rgba(0,0,0,.1)';g.strokeRect(x,y,32,32)}},'fort'),
     moon:nt([[84,84,90],[120,120,128],[152,152,160]],8,42,(g,q)=>{for(let i=0;i<12;i++){const x=rnd()*q,y=rnd()*q,r=8+rnd()*24;g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x,y,r,r*.8,0,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=2;g.beginPath();g.ellipse(x-1,y-1,r,r*.8,0,0,7);g.stroke()}},'moon')};
   // coordenadas de mundo en el vértice (también con instancias) para triplanar y agua; WIND anima el follaje; ambos se actualizan desde render()
   // las texturas (y sus mapas de normales) se estiran en las cajas grandes y salen rayas oscuras que cambian con la cámara: se escala el UV según el tamaño real (10 m = la repetición original)
