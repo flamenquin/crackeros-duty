@@ -2524,9 +2524,10 @@ const PF1=`uniform sampler2D tDiffuse,tDepth;uniform vec2 uRes,uSunS;uniform flo
 float lin(float d){return -perspectiveDepthToViewZ(d,uNear,uFar);}
 void main(){vec2 px=1./uRes;float d0=texture2D(tDepth,vUv).x,z0=lin(d0);vec3 col=texture2D(tDiffuse,vUv).rgb;bool sky=d0>.99999;
   if(!sky){
-    float zl=lin(texture2D(tDepth,vUv+vec2(-px.x,0.)).x),zr=lin(texture2D(tDepth,vUv+vec2(px.x,0.)).x),zu=lin(texture2D(tDepth,vUv+vec2(0.,px.y)).x),zd=lin(texture2D(tDepth,vUv+vec2(0.,-px.y)).x);
-    float e=smoothstep(.03,.09,(abs(zl+zr-2.*z0)+abs(zu+zd-2.*z0))/z0);col=mix(col,col*.12,e*uOut);
-    if(uAO>0.){float rpx=clamp(uAOS/z0,2.,26.),occ=0.;for(int i=0;i<8;i++){float a=float(i)*.785398+fract(sin(dot(vUv,vec2(12.9898,78.233)))*43758.5453)*.8;vec2 o=vec2(cos(a),sin(a))*rpx*px*(.55+.45*float(i&1));float h=z0-lin(texture2D(tDepth,vUv+o).x);occ+=(h>.04&&h<1.3)?(1.-h/1.3):0.;}col*=1.-uAO*.65*occ/8.;}
+    // se trabaja con 1/z: en un plano (suelo, pared) 1/z es lineal en pantalla, así que el laplaciano es 0 y no salen falsos contornos en superficies rasantes
+    float i0=1./z0,il=1./lin(texture2D(tDepth,vUv+vec2(-px.x,0.)).x),ir=1./lin(texture2D(tDepth,vUv+vec2(px.x,0.)).x),iu=1./lin(texture2D(tDepth,vUv+vec2(0.,px.y)).x),id=1./lin(texture2D(tDepth,vUv+vec2(0.,-px.y)).x);
+    float e=smoothstep(.08,.22,(abs(il+ir-2.*i0)+abs(iu+id-2.*i0))/i0)*(1.-smoothstep(70.,150.,z0));col=mix(col,col*.12,e*uOut);
+    if(uAO>0.){float rpx=clamp(uAOS/z0,2.,24.),occ=0.,rot=fract(sin(dot(vUv,vec2(12.9898,78.233)))*43758.5453)*3.14159;for(int k=0;k<4;k++){float a=float(k)*.785398+rot;vec2 o=vec2(cos(a),sin(a))*rpx*px;float ia=1./lin(texture2D(tDepth,vUv+o).x),ib=1./lin(texture2D(tDepth,vUv-o).x);float cc=(ia+ib-2.*i0)/i0;occ+=clamp((cc-.03)*3.,0.,1.);}col*=1.-uAO*.6*occ/4.;}
     vec4 cl=vec4(vUv*2.-1.,d0*2.-1.,1.);vec4 vp=uProjInv*cl;vp/=vp.w;vec3 wp=(uCamW*vp).xyz;float dist=length(vp.xyz),fh=exp(-max(wp.y,0.)*.3);col=mix(col,uFogCol*1.1,(1.-exp(-dist*uHF*fh))*.65);
   }
   if(uShaft>0.&&uSunS.x>-.5){vec2 dir=(uSunS-vUv)*.055;vec2 p=vUv;float sm=0.;for(int i=0;i<16;i++){p+=dir;sm+=texture2D(tDepth,p).x>.99999?1.:0.;}sm/=16.;col+=uSunCol*sm*uShaft*max(0.,1.-length(uSunS-vUv)*1.15)*.55;}
