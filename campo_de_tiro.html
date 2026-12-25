@@ -567,7 +567,7 @@ const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x93a5ad,60,250);
-const camera=new THREE.PerspectiveCamera(70,1,.03,420);camera.rotation.order='YXZ';scene.add(camera);
+const camera=new THREE.PerspectiveCamera(70,1,.06,420);camera.rotation.order='YXZ';scene.add(camera);
 function resize(){const w=innerWidth||1280,h=innerHeight||720;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(typeof POST!=='undefined'&&POST&&POST.ready)postResize()}
 addEventListener('resize',resize);resize();
 function ctex(sz,fn,rx,ry){const cv=document.createElement('canvas');cv.width=cv.height=sz;fn(cv.getContext('2d'),sz);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
@@ -2615,15 +2615,15 @@ function update(dt){
 // escena (HDR) → contornos por profundidad + oclusión ambiental + niebla de altura + rayos de sol → bloom → tone mapping → FXAA → etalonaje, viñeta, grano, aberración, toon y estilo retro
 var POST={ready:false,comp:null,fx:null,fin:null,bloom:null,fxaa:null};
 const PV=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const PF1=`uniform sampler2D tDiffuse,tDepth;uniform vec2 uRes,uSunS;uniform float uNear,uFar,uHF,uShaft,uAO,uOut,uAOS;uniform mat4 uProjInv,uCamW;uniform vec3 uFogCol,uSunCol;varying vec2 vUv;
+const PF1=`uniform sampler2D tDiffuse,tDepth;uniform vec2 uRes,uSunS;uniform float uNear,uFar,uHF,uShaft,uAO,uOut,uAOS,uQ;uniform mat4 uProjInv,uCamW;uniform vec3 uFogCol,uSunCol;varying vec2 vUv;
 #include <packing>
 float lin(float d){return -perspectiveDepthToViewZ(d,uNear,uFar);}
 void main(){vec2 px=1./uRes;float d0=texture2D(tDepth,vUv).x,z0=lin(d0);vec3 col=texture2D(tDiffuse,vUv).rgb;bool sky=d0>.99999;
   if(!sky){
     // se trabaja con 1/z: en un plano (suelo, pared) 1/z es lineal en pantalla, así que el laplaciano es 0 y no salen falsos contornos en superficies rasantes
     float i0=1./z0,il=1./lin(texture2D(tDepth,vUv+vec2(-px.x,0.)).x),ir=1./lin(texture2D(tDepth,vUv+vec2(px.x,0.)).x),iu=1./lin(texture2D(tDepth,vUv+vec2(0.,px.y)).x),id=1./lin(texture2D(tDepth,vUv+vec2(0.,-px.y)).x);
-    float e=smoothstep(.08,.22,(abs(il+ir-2.*i0)+abs(iu+id-2.*i0))/i0)*(1.-smoothstep(70.,150.,z0));col=mix(col,col*.12,e*uOut);
-    if(uAO>0.){float rpx=clamp(uAOS/z0,2.,24.),occ=0.,rot=fract(sin(dot(vUv,vec2(12.9898,78.233)))*43758.5453)*3.14159;for(int k=0;k<4;k++){float a=float(k)*.785398+rot;vec2 o=vec2(cos(a),sin(a))*rpx*px;float ia=1./lin(texture2D(tDepth,vUv+o).x),ib=1./lin(texture2D(tDepth,vUv-o).x);float cc=(ia+ib-2.*i0)/i0;occ+=clamp((cc-.03)*3.,0.,1.);}col*=1.-uAO*.6*occ/4.;}
+    float lp=abs(il+ir-2.*i0)+abs(iu+id-2.*i0);float e=smoothstep(.3,.7,lp/i0)*step(8.*uQ,lp)*(1.-smoothstep(40.,100.,z0));   // solo siluetas reales: por encima del ruido de cuantización de la profundidad (en móviles puede ser de 16 bits)col=mix(col,col*.12,e*uOut);
+    if(uAO>0.){float rpx=clamp(uAOS/z0,2.,24.),occ=0.,rot=fract(sin(dot(vUv,vec2(12.9898,78.233)))*43758.5453)*3.14159;for(int k=0;k<4;k++){float a=float(k)*.785398+rot;vec2 o=vec2(cos(a),sin(a))*rpx*px;float ia=1./lin(texture2D(tDepth,vUv+o).x),ib=1./lin(texture2D(tDepth,vUv-o).x);float ab=ia+ib-2.*i0,cc=ab/i0;occ+=clamp((cc-.1)*2.5,0.,1.)*step(8.*uQ,ab);}col*=1.-uAO*.45*occ/4.*(1.-smoothstep(18.,40.,z0));}
     vec4 cl=vec4(vUv*2.-1.,d0*2.-1.,1.);vec4 vp=uProjInv*cl;vp/=vp.w;vec3 wp=(uCamW*vp).xyz;float dist=length(vp.xyz),fh=exp(-max(wp.y,0.)*.3);col=mix(col,uFogCol*1.1,(1.-exp(-dist*uHF*fh))*.65);
   }
   if(uShaft>0.&&uSunS.x>-.5){vec2 dir=(uSunS-vUv)*.055;vec2 p=vUv;float sm=0.;for(int i=0;i<16;i++){p+=dir;sm+=texture2D(tDepth,p).x>.99999?1.:0.;}sm/=16.;col+=uSunCol*sm*uShaft*max(0.,1.-length(uSunS-vUv)*1.15)*.55;}
@@ -2643,7 +2643,7 @@ async function initPost(){if(!/^https?:$/.test(location.protocol))return;
     const comp=new A.EffectComposer(renderer,rt);comp.renderTarget2.depthTexture=new THREE.DepthTexture(sz.x,sz.y);   // el clon comparte la fuente: sin esto ambos buffers usarían la misma textura de profundidad y se formaría un bucle de realimentación
     comp.addPass(new Bm.RenderPass(scene,camera));
     class FXP extends C.ShaderPass{render(r,w,rb,dt,m){this.uniforms.tDepth.value=rb.depthTexture;super.render(r,w,rb,dt,m)}}
-    const fx=new FXP({uniforms:{tDiffuse:{value:null},tDepth:{value:null},uRes:{value:new THREE.Vector2(1,1)},uSunS:{value:new THREE.Vector2(-1,-1)},uNear:{value:camera.near},uFar:{value:camera.far},uHF:{value:.004},uShaft:{value:0},uAO:{value:0},uOut:{value:1},uAOS:{value:300},uProjInv:{value:new THREE.Matrix4()},uCamW:{value:new THREE.Matrix4()},uFogCol:{value:new THREE.Color()},uSunCol:{value:new THREE.Color()}},vertexShader:PV,fragmentShader:PF1});
+    const fx=new FXP({uniforms:{tDiffuse:{value:null},tDepth:{value:null},uRes:{value:new THREE.Vector2(1,1)},uSunS:{value:new THREE.Vector2(-1,-1)},uNear:{value:camera.near},uFar:{value:camera.far},uHF:{value:.004},uShaft:{value:0},uAO:{value:0},uOut:{value:1},uAOS:{value:300},uQ:{value:5e-4},uProjInv:{value:new THREE.Matrix4()},uCamW:{value:new THREE.Matrix4()},uFogCol:{value:new THREE.Color()},uSunCol:{value:new THREE.Color()}},vertexShader:PV,fragmentShader:PF1});
     const bloom=new D.UnrealBloomPass(new THREE.Vector2(sz.x/2,sz.y/2),.28,.55,1.0),fxaa=new C.ShaderPass(FX_.FXAAShader),
       fin=new C.ShaderPass({uniforms:{tDiffuse:{value:null},uRes:{value:new THREE.Vector2(1,1)},uTime:{value:0},uVig:{value:.35},uGrain:{value:.025},uCA:{value:.35},uToon:{value:.18},uPix:{value:0},uSat:{value:1},uCon:{value:1},uTint:{value:new THREE.Vector3(1,1,1)}},vertexShader:PV,fragmentShader:PF2});
     comp.addPass(fx);comp.addPass(bloom);comp.addPass(new O.OutputPass());comp.addPass(fxaa);comp.addPass(fin);
@@ -2654,7 +2654,7 @@ const _pv=new THREE.Vector3(),_pd=new THREE.Vector3();
 function postRender(dt){for(const k in OMAPS){const m=OMAPS[k];if(m.bg)m.bg.visible=(area===3&&m===stMap)||(area===2&&m===ffaMap)}
   const q=S.gfx|0;if(!POST.ready||q<1||(state==='pause'&&mode==='menu')){renderer.render(scene,camera);return}
   const U=POST.fx.uniforms,F=POST.fin.uniforms,mp=state!=='cine'&&(area===3&&stMap&&OEN[stMap.env]?stMap:area===2&&ffaMap&&OEN[ffaMap.env]?ffaMap:null),E=mp&&mp.EE,key=mp?mp.env:null,g=(E&&E.gr)||GRADE[key]||[1.04,1.03,1,1,1];
-  const inInt=intr>.35;camera.updateMatrixWorld();U.uProjInv.value.copy(camera.projectionMatrixInverse);U.uCamW.value.copy(camera.matrixWorld);U.uNear.value=camera.near;U.uFar.value=camera.far;
+  const inInt=intr>.35;camera.updateMatrixWorld();U.uProjInv.value.copy(camera.projectionMatrixInverse);U.uCamW.value.copy(camera.matrixWorld);U.uNear.value=camera.near;U.uQ.value=(1/camera.near-1/camera.far)/65536;U.uFar.value=camera.far;
   U.uHF.value=inInt?0:((E&&E.hf!=null?E.hf:HFOG[key])||.004);U.uFogCol.value.copy(scene.fog.color);U.uOut.value=S.outl?1:0;U.uAO.value=q>=2?1:0;U.uAOS.value=innerHeight*.5/Math.tan(camera.fov*PI/360)*.7;
   _pd.copy(sun.position).sub(sun.target.position).normalize();camera.getWorldDirection(_pv);const vis=_pd.dot(_pv)>.05&&!inInt;_pv.copy(camera.position).addScaledVector(_pd,200).project(camera);
   U.uSunS.value.set(vis?_pv.x*.5+.5:-1,vis?_pv.y*.5+.5:-1);U.uSunCol.value.copy(sun.color);U.uShaft.value=q>=2&&vis&&!(E&&E.stars&&!E.moon)?(E&&E.moon?.12:.5)*(sun.intensity>.2?1:.3):0;
