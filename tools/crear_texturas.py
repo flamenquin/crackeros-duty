@@ -78,7 +78,7 @@ def hormigon(r):
         for cy in (.125, .375, .625, .875): ag = np.maximum(ag, suave(.016, .012, np.hypot(U - cx, V - cy)))
     g = .57 + (big - .5) * .2 + (med - .5) * .12 + (fin - .5) * .06 - por * .16 - ag * .2 - jun * .22
     gr = grietas(r, 2, 2, .16) * suave(.45, .6, big); g *= 1 - .45 * gr
-    col = g[..., None] * np.array([1.0, .985, .95]); col = mezcla(col, rgb(70, 66, 58), suave(.56, .85, cho) * .5)
+    col = g[..., None] * np.array([1.0, .985, .95]); col = mezcla(col, rgb(70, 66, 58), suave(.56, .85, cho) * .24)
     return col, med * .5 + fin * .15 - por * 1.3 - ag * 2 - jun * 2 - gr, .84 + .1 * (med - .5) - .05 * big, 4
 
 def ladrillo(r):
@@ -103,6 +103,11 @@ def revoco(r):
     col = mezcla(col, rgb(138, 126, 110) * (.75 + gra * .5)[..., None], des)
     gr = grietas(r, 3, 2, .14) * suave(.48, .6, ruido(r, 1, 6, 1)); col *= (1 - .42 * gr)[..., None]
     return col, gra * .9 + med * .5 - des * 1.8 - gr * .9, .93 - .04 * big, 3.5
+
+def yeso(r):
+    """pared interior pintada, limpia"""
+    big = ruido(r, 1, 6, 1); med = ruido(r, 8, 60, .7); gra = ruido(r, 60, 260, .2); fin = ruido(r, 200, 500, 0); gr = grietas(r, 1, 2, .1) * suave(.58, .7, ruido(r, 1, 6, 1))
+    g = (.84 + (big - .5) * .08 + (med - .5) * .05 + (gra - .5) * .05 + (fin - .5) * .03) * (1 - .22 * gr); return g[..., None] * np.array([1., .985, .955]), gra * .7 + med * .5 - gr * .5, .9 - .04 * big, 2.5
 
 def tejado(r):
     ny, nx = 8, 10; y = V * ny; iy = y.astype(int); fy = y % 1; x = U * nx + (iy % 2) * .5; ix = x.astype(int) % nx; fx = x % 1
@@ -137,12 +142,12 @@ def parque(r):
 def metal(r):
     """chapa pintada en gris claro (se tiñe en el juego) con arañazos, desconchones y óxido"""
     big = ruido(r, 1, 7, 1); med = ruido(r, 8, 70, .8); fin = ruido(r, 150, 500, 0); base = ruido(r, 2, 60, 1.15); cho = ruido(r, 2, 80, 1, 1, 14)
-    ox = suave(.80, .83, base + (fin - .5) * .05); hal = suave(.68, .82, base); ara = np.zeros((Q, Q))
+    ox = suave(.86, .89, base + (fin - .5) * .05); hal = suave(.74, .88, base); ara = np.zeros((Q, Q))
     for _ in range(70):
         x0, y0, a, L = r.random(), r.random(), r.normal(0, .5), .03 + .12 * r.random(); t = np.linspace(0, L, int(L * Q * 1.5))
         ara[((y0 + t * np.sin(a)) % 1 * Q).astype(int) % Q, ((x0 + t * np.cos(a)) % 1 * Q).astype(int) % Q] = r.random()
     g = .74 + (big - .5) * .14 + (med - .5) * .06 + (fin - .5) * .04 + ara * .16; col = np.repeat(g[..., None], 3, 2)
-    col = mezcla(col, rgb(112, 74, 46), hal * .35); col = mezcla(col, rgb(96, 74, 58), suave(.6, .9, cho) * .5)
+    col = mezcla(col, rgb(112, 74, 46), hal * .35); col = mezcla(col, rgb(96, 74, 58), suave(.6, .9, cho) * .25)
     col = mezcla(col, mezcla(rgb(120, 62, 30), rgb(66, 36, 24), med) * (.7 + fin * .6)[..., None], ox)
     return col, -ox * 1.2 + ox * fin * 2 + med * .25 - ara * .4, .48 + .42 * ox + .15 * hal + .1 * (big - .5), 2.5
 
@@ -172,8 +177,8 @@ def cesped(r):
 def tierra(r):
     d1, d2, c = celdas(r, 60); e1, _, c2 = celdas(r, 140); big = ruido(r, 1, 7, 1); med = ruido(r, 7, 60, 1); fin = ruido(r, 100, 500, 0)
     pie = suave(.36, .2, d1) * (c > .72); pi2 = suave(.4, .2, e1) * (c2 > .7)
-    g = .42 + (big - .5) * .18 + (med - .5) * .22 + (fin - .5) * .2; col = g[..., None] * np.array([1.0, .84, .64]); pc = rgb(150, 142, 128) * (.6 + .6 * c)[..., None]
-    col = mezcla(col, pc, np.maximum(pie, pi2 * .7)); return col, pie * 1.6 + pi2 * .8 + med * 1.4 + fin * .5, .96 + 0 * g, 5
+    g = .42 + (big - .5) * .18 + (med - .5) * .22 + (fin - .5) * .2; col = g[..., None] * np.array([1.0, .84, .64]); pc = rgb(112, 101, 86) * (.55 + .6 * c)[..., None]
+    col = mezcla(col, pc, np.maximum(pie * .9, pi2 * .5)); return col, pie * 1.6 + pi2 * .8 + med * 1.4 + fin * .5, .96 + 0 * g, 5
 
 def fachada(r):
     """un módulo de 3×3,2 m de bloque lejano: revoco, ventana hundida, alféizar y cortinas (se repite 2×2 con variaciones)"""
@@ -191,7 +196,103 @@ def fachada(r):
             h = np.where(vid, -1.6, h); h = np.where(mar | par, -.9, h); h = np.where(alf, 1.6, h); rug = np.where(vid & ~cor & ~per, .12, rug)
     return col, h * 1.6, rug, 3
 
-T = dict(asfalto=asfalto, acera=acera, hormigon=hormigon, ladrillo=ladrillo, revoco=revoco, tejado=tejado, madera=madera, parque=parque, metal=metal, lona=lona, cesped=cesped, tierra=tierra, fachada=fachada)
+def _hojas(r, n, tam, pal, fondo, secas=0):
+    """capas de hojas dibujadas de abajo arriba; devuelve color y altura"""
+    from PIL import ImageDraw
+    S = Q * 2; im = Image.new('RGB', (S, S), fondo); hm = Image.new('L', (S, S), 10); d, dh = ImageDraw.Draw(im), ImageDraw.Draw(hm)
+    for i in range(n):
+        x, y, a, L = r.random() * S, r.random() * S, r.random() * 6.283, tam * (.7 + .6 * r.random()); t = i / n; c, sn = np.cos(a), np.sin(a); w = L * (.26 + .12 * r.random())
+        pt = [(-.5, 0), (-.25, .7), (.05, 1), (.3, .7), (.5, 0), (.3, -.7), (.05, -1), (-.25, -.7)]
+        k = (.42 + .65 * t) * (.8 + .4 * r.random()); col = np.array(pal[r.integers(len(pal))]); c1 = tuple(int(v) for v in np.clip(col * k, 0, 255)); c2 = tuple(int(v) for v in np.clip(col * k * 1.25, 0, 255)); h = int(25 + 215 * t)
+        for ox in ((0,) if L < x < S - L else (0, S, -S)):
+            for oy in ((0,) if L < y < S - L else (0, S, -S)):
+                P = [(x + ox + u * L * c - v * w * .5 * sn, y + oy + u * L * sn + v * w * .5 * c) for u, v in pt]
+                d.polygon(P, c1); d.polygon(P[:5], c2); d.line((P[0], P[4]), tuple(int(v * .7) for v in c1), 2); dh.polygon(P, h); dh.polygon(P[:5], min(255, h + 14))
+    f = lambda q: np.asarray(q.resize((Q, Q), Image.LANCZOS)) / 255.
+    return f(im), f(hm)
+
+def hojas(r):
+    """follaje en tono neutro (se tiñe en el juego)"""
+    col, h = _hojas(r, 9000, 92, [(196, 206, 176), (178, 196, 156), (210, 212, 190), (168, 182, 150)], (52, 58, 44)); big = ruido(r, 1, 6, 1)
+    return col * (.85 + .3 * big)[..., None], h * 3, .8 + 0 * h, 4
+
+def hojarasca(r):
+    c0, h0, _, _ = tierra(np.random.default_rng(5)); col, h = _hojas(r, 5200, 62, [(136, 92, 48), (112, 72, 38), (152, 116, 62), (92, 62, 38), (110, 104, 58)], (0, 0, 0))
+    big = ruido(r, 1, 7, 1); med = ruido(r, 4, 40, 1); m = suave(.36, .52, big * .6 + med * .4) * (h > .06); out = mezcla(c0 * .8, col, m)
+    mus = suave(.6, .74, ruido(r, 2, 14, 1)) * .55; out = mezcla(out, rgb(74, 92, 40) * (.6 + med * .8)[..., None], mus)
+    return out, h * 2.2 * m + h0 * .4 * (1 - m), .95 + 0 * h, 4
+
+def nieve(r):
+    big = ruido(r, 1, 6, 1.5); med = ruido(r, 5, 40, 1.3); fin = ruido(r, 100, 500, 0); d1, _, c = celdas(r, 180); bri = (c > .975) & (d1 < .16)
+    g = .9 + (big - .5) * .09 + (med - .5) * .07 + (fin - .5) * .035; col = g[..., None] * np.array([.955, .98, 1.0]); col = np.where(bri[..., None], 1., col)
+    return col, big * 3 + med * 3 + fin * .22, .82 - .5 * bri, 4
+
+def arena(r):
+    wx = (ruido(r, 1, 7, 1.5) - .5) * .16; ond = .5 + .5 * np.sin((V * 22 + (wx + (ruido(r, 2, 12, 1.4) - .5) * .06) * 22) * 2 * np.pi); ond = ond ** 1.5
+    big = ruido(r, 1, 6, 1); med = ruido(r, 8, 60, .9); fin = ruido(r, 140, 500, 0); d1, _, c = celdas(r, 70); pie = suave(.3, .2, d1) * (c > .95); fz = suave(.35, .6, big)
+    g = .72 + (ond - .5) * .10 * fz + (big - .5) * .10 + (med - .5) * .07 + (fin - .5) * .16; col = g[..., None] * np.array([1.0, .86, .64]); col = mezcla(col, rgb(120, 98, 74), pie * .8)
+    return col, ond * 2.6 * fz + med * .8 + fin * .35 + pie * 1.6, .93 + 0 * g, 4
+
+def luna(r):
+    h = np.zeros((Q, Q)); big = ruido(r, 1, 7, 1); med = ruido(r, 6, 60, 1); fin = ruido(r, 100, 500, 0); al = np.zeros((Q, Q))
+    for _ in range(120):
+        cx, cy, R = r.random(), r.random(), .006 + .055 * r.random() ** 4; d = np.hypot((U - cx + .5) % 1 - .5, (V - cy + .5) % 1 - .5) / R
+        h += np.where(d < 1, (d * d - 1) * .9 + .5 * suave(.7, 1, d), .5 * suave(1.7, 1, d)) * min(1, R * 38); al = np.maximum(al, suave(2.2, 1, d) * .35 * (R > .02))
+    d1, _, c = celdas(r, 90); pie = suave(.36, .2, d1) * (c > .86)
+    g = .52 + (big - .5) * .16 + (med - .5) * .14 + (fin - .5) * .16 + al * .12 + h * .05; col = g[..., None] * np.array([1., .99, .97]); col = mezcla(col, rgb(168, 166, 162) * (.6 + .5 * c)[..., None], pie)
+    return col, h * 5 + med * 1.4 + fin * .5 + pie * 1.7, .97 + 0 * g, 4
+
+def roca(r):
+    """roca en tono neutro (se tiñe en el juego): estratos, fracturas y líquenes"""
+    wx = (ruido(r, 1, 16, 1.4) - .5) * .22; wy = (ruido(r, 1, 16, 1.4) - .5) * .22; d1, d2, c = celdas(r, 6); a = deforma(d2 - d1, wx, wy); c = deforma(c, wx, wy); e1, e2, k2 = celdas(r, 17); b = deforma(e2 - e1, wx * .6, wy * .6); k2 = deforma(k2, wx * .6, wy * .6)
+    fr = suave(.07, .0, a); f2 = suave(.09, .0, b) * .5; big = ruido(r, 1, 7, 1); med = ruido(r, 8, 70, .9); fin = ruido(r, 120, 500, 0); est = ruido(r, 2, 60, 1, 1, .16)
+    g = .70 + (c - .5) * .10 + (k2 - .5) * .08 + (big - .5) * .14 + (med - .5) * .22 + (fin - .5) * .14 + (est - .5) * .16 - fr * .28 - f2 * .22; col = g[..., None] * np.array([1., .985, .955])
+    col = mezcla(col, rgb(196, 194, 160), suave(.68, .8, ruido(r, 3, 40, 1)) * .35); return col, c * 1.8 + k2 * 1.2 + med * 2.2 + est * 1.4 + fin * .4 - fr * 2.6 - f2 * 1.6, .92 - .06 * big, 5
+
+def corteza(r):
+    wx = (ruido(r, 1, 14, 1.4) - .5) * .07; b = deforma(ruido(r, 4, 60, .8, 1, 7), wx, 0 * wx); med = ruido(r, 8, 90, .8); fin = ruido(r, 140, 500, 0); sur = suave(.5, .34, b); tr = suave(.6, .75, ruido(r, 6, 50, .8, 5, 1)) * .5
+    g = .74 + (b - .5) * .5 + (med - .5) * .2 + (fin - .5) * .14 - sur * .3 - tr * .16; col = g[..., None] * np.array([1., .93, .85]); col = mezcla(col, rgb(150, 164, 112), suave(.66, .8, ruido(r, 2, 18, 1)) * .4)
+    return col, b * 5 - sur * 2 - tr * 1.4 + med * 1.4 + fin * .3, .95 + 0 * g, 4
+
+def piedra(r):
+    """sillería: hiladas de altura distinta y bloques de largo irregular"""
+    hs = np.array([.15, .19, .13, .2, .16, .17]); ys = np.concatenate([[0], np.cumsum(hs)]); ys /= ys[-1]; e = np.ones((Q, Q)); idt = np.zeros((Q, Q)); wob = (ruido(r, 6, 80, 1) - .5) * .012
+    for i in range(6):
+        f = (V >= ys[i]) & (V < ys[i + 1]); xs = np.sort((np.arange(4) + .5 * r.random(4)) / 4 + r.random()) % 1; xs = np.sort(xs); dx = np.min([np.abs((U - q + .5) % 1 - .5) for q in xs], 0); ix = np.searchsorted(xs, U) % 4; v = r.random(4)
+        e = np.where(f, np.minimum(np.minimum(V - ys[i], ys[i + 1] - V), dx), e); idt = np.where(f, v[ix], idt)
+    e = e + wob; blo = suave(.004, .013, e); red = suave(.004, .034, e); big = ruido(r, 1, 7, 1); med = ruido(r, 7, 70, .9); fin = ruido(r, 120, 500, 0)
+    g = .60 + (idt - .5) * .17 + (big - .5) * .14 + (med - .5) * .24 + (fin - .5) * .12; col = g[..., None] * np.array([1., .965, .9]); col = mezcla(rgb(112, 106, 94) * (.7 + med * .5)[..., None], col, blo)
+    col = mezcla(col, rgb(86, 98, 56), suave(.6, .78, ruido(r, 2, 20, 1)) * .4 * (1.3 - blo)); col = mezcla(col, rgb(74, 70, 62), suave(.56, .85, ruido(r, 2, 80, 1, 1, 12)) * .35)
+    return col, red * 4 + idt * .8 + med * 2 + fin * .35, .92 - .04 * big, 4.5
+
+def marmol(r):
+    n = 4; ix, iy = (U * n).astype(int), (V * n).astype(int); osc = (ix + iy) % 2; off = r.random((n, n)); o = off[iy, ix]; ven = deforma(ruido(r, 1, 40, 1.25), o, o * .7); v = suave(.035, .0, np.abs(ven - .5)); v2 = suave(.016, .0, np.abs(deforma(ven, o * .3 + .2, o) - .47)); big = deforma(ruido(r, 1, 8, 1.2), o, o)
+    e = np.minimum(np.minimum(U * n % 1, 1 - U * n % 1), np.minimum(V * n % 1, 1 - V * n % 1)); jun = suave(.012, .005, e); cl = (.86 + (big - .5) * .12 - v * .2 - v2 * .12)[..., None] * np.array([1., .975, .93]); osb = (.26 + (big - .5) * .12 + v * .22 + v2 * .2)[..., None] * np.array([1., .97, .93])
+    col = np.where(osc[..., None] == 1, osb, cl) * (1 - .5 * jun)[..., None]; return col, -jun * 1.6 + big * .15, .16 + .5 * jun + .1 * big, 2
+
+def chapa(r):
+    """chapa grecada de contenedor en tono neutro (se tiñe en el juego)"""
+    p = U * 8 % 1; rib = np.clip(np.abs(p - .5) * 5 - .75, 0, 1); ori = suave(0, .5, rib) * suave(1, .5, rib); big = ruido(r, 1, 7, 1); med = ruido(r, 8, 70, .8); fin = ruido(r, 150, 500, 0); base = ruido(r, 2, 60, 1.15); cho = ruido(r, 2, 80, 1, 1, 12)
+    ox = suave(.87, .9, base + ori * .04 + (fin - .5) * .05); hal = suave(.75, .89, base); g = .76 + (rib - .5) * .13 + (big - .5) * .14 + (med - .5) * .07 + (fin - .5) * .04; col = np.repeat(g[..., None], 3, 2)
+    col = mezcla(col, rgb(120, 84, 58), np.maximum(hal * .35, suave(.6, .9, cho) * .5)); col = mezcla(col, mezcla(rgb(118, 62, 32), rgb(68, 38, 26), med) * (.7 + fin * .6)[..., None], ox)
+    return col, rib * 7 - ox * .8 + ox * fin * 1.6 + med * .3, .5 + .4 * ox + .1 * hal + .1 * (big - .5), 2.2
+
+def losa(r):
+    """solera de hormigón: juntas, manchas redondas y fisuras, sin chorretones"""
+    big = ruido(r, 1, 7, 1.1); med = ruido(r, 7, 60, 1); fin = ruido(r, 120, 500, 0); man = suave(.62, .78, ruido(r, 2, 24, 1.2)); d1, _, c = celdas(r, 80); por = ((c > .88) & (d1 < .24 * c)).astype(float)
+    e = np.minimum(np.minimum(U * 2 % 1, 1 - U * 2 % 1), np.minimum(V * 2 % 1, 1 - V * 2 % 1)); jun = suave(.009, .004, e); gr = grietas(r, 3, 3, .2) * suave(.45, .6, big)
+    g = (.56 + (big - .5) * .2 + (med - .5) * .13 + (fin - .5) * .08 - por * .14) * (1 - .4 * gr) * (1 - .5 * jun); col = g[..., None] * np.array([1., .985, .95]); col = mezcla(col, col * .62, man * .6)
+    return col, med * .5 + fin * .2 - por - jun * 2.2 - gr, .82 - .22 * man + .08 * (med - .5), 3.5
+
+def alu(r):
+    """chapa blanca limpia: paneles con juntas finas y remaches (aviones, estación espacial)"""
+    big = ruido(r, 1, 6, 1); med = ruido(r, 8, 80, .8); fin = ruido(r, 150, 500, 0); x, y = U * 2, V * 2; e = np.minimum(np.minimum(x % 1, 1 - x % 1), np.minimum(y % 1, 1 - y % 1)) / 2; jun = suave(.0035, .0015, e)
+    px, py = np.abs(U * 32 % 1 - .5), np.abs(V * 32 % 1 - .5); rem = suave(.17, .1, np.hypot(px, py)) * (e > .008) * (e < .026); v = r.random((2, 2))[(V * 2).astype(int) % 2, (U * 2).astype(int) % 2]
+    suc = suave(.58, .85, ruido(r, 2, 60, 1, 1, 10)) * .16; g = .80 + (v - .5) * .07 + (big - .5) * .07 + (med - .5) * .04 + (fin - .5) * .02 - jun * .42 - suc - rem * .06; col = g[..., None] * np.array([.985, .995, 1.])
+    return col, rem * 1.6 - jun * 2 + big * .3, .4 + .12 * (big - .5) + suc, 2.2
+
+T = dict(asfalto=asfalto, acera=acera, hormigon=hormigon, ladrillo=ladrillo, revoco=revoco, tejado=tejado, madera=madera, parque=parque, metal=metal, lona=lona, cesped=cesped, tierra=tierra, fachada=fachada,
+         hojas=hojas, hojarasca=hojarasca, nieve=nieve, arena=arena, luna=luna, roca=roca, corteza=corteza, piedra=piedra, marmol=marmol, chapa=chapa, losa=losa, alu=alu, yeso=yeso)
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'assets/tex'; os.makedirs(out, exist_ok=True); tot = 0
