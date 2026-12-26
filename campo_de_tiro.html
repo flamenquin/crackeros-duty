@@ -1115,7 +1115,7 @@ const OMAPS={};
     snowR:mat({color:0xf0f4f8}),tent:mat({color:0x5a6a3a,roughness:1}),tentS:mat({color:0xd8cfae,roughness:1}),bag:mat({color:0x8c7f5a,roughness:1}),water:waterMat(mat({color:0x2b6a8f,roughness:.12,metalness:.35})),ice:mat({color:0x9fc4dc,roughness:.25,metalness:.1}),
     white:mat({color:0xe4e6e8,roughness:.5,metalness:.1}),panel:mat({color:0x1d3a6a,roughness:.3,metalness:.25}),glow:(()=>{const m=new THREE.MeshBasicMaterial({color:0x6fe0ff});m.color.multiplyScalar(2.2);return m})(),red:mat({color:0x8a2a22,roughness:.8}),truck:mat({color:0x4d5638,roughness:.8,metalness:.08}),dark:mat({color:0x23211f,roughness:.8}),
     hedge:mat({color:0x2f5a26,roughness:1}),cityB:triMat(mat({color:0x8d8f8a}),rockTex,.08),marble:mat({map:TX.floor(6,6),color:0xd8d4c8,roughness:.3}),carpet:mat({color:0x7a2a2a,roughness:1}),parq:mat({map:TX.wood(6,6),color:0xb08a5a}),plaster:mat({map:TX.conc(3,1),color:0xd8d0bc}),
-    pan:mat({map:TX.wood(3,1),color:0x5a3d28}),stoneW:mat({map:TX.conc(3,1.5),color:0x7a7a74}),fl:mat({map:TX.floor(6,6),color:0x7a7770}),sofa:mat({color:0x4a5a6a,roughness:1}),gold:mat({color:0xc9a13a,metalness:.9,roughness:.3}),lamp:(()=>{const m=new THREE.MeshBasicMaterial({color:0xfff0c0});m.color.multiplyScalar(2.8);return m})(),ceilM:mat({color:0xcfc8b8,roughness:1,emissive:0x4a453c}),glass:mat({color:0x35506a,roughness:.1,metalness:.2}),lawn:mat({color:0x5d8a3c,roughness:1}),stripeR:mat({color:0xa02a22,roughness:.8}),tire:mat({color:0x151515,roughness:.9}),hub:mat({color:0xb0b4b8,roughness:.4,metalness:.3}),tail:new THREE.MeshBasicMaterial({color:0xc02018}),dump:mat({color:0x2f6a3a,roughness:.6}),mail:mat({color:0x2a4f8a,roughness:.5}),vend:mat({color:0xb02a22,roughness:.5}),crate2:mat({color:0xb89a6a,roughness:.9}),brick:triMat(mat({color:0xb07458}),brickTex,.5),whiteW:triMat(mat({color:0xe8e4da}),rockTex,.2),hplaster:triMat(mat({color:0xd8cfb4}),rockTex,.2),hadobe:triMat(mat({color:0xc9a56e}),rockTex,.2),roofR:mat({color:0x8a4332,roughness:.8}),roofG:mat({color:0x7a7e86,roughness:.8}),roofB:mat({color:0x7a5a42,roughness:.8}),asph:mat({color:0x2a2c30,roughness:.9}),stripe:mat({color:0xe8e8e0,roughness:.8}),sidew:mat({map:TX.conc(3,3),color:0xb4b2aa}),burnt:mat({color:0x1b1a19,roughness:1}),doorW:mat({map:TX.wood(1,2),color:0x7a4e2c}),brass:mat({color:0xc9a13a,metalness:.9,roughness:.3}),haz:mat({color:0xd8b020,roughness:.6}),log:mat({map:TX.wood(1,2),color:0x6a5034}),
+    pan:mat({map:TX.wood(3,1),color:0x5a3d28}),stoneW:mat({map:TX.conc(3,1.5),color:0x7a7a74}),fl:mat({map:TX.floor(6,6),color:0x7a7770}),sofa:mat({color:0x4a5a6a,roughness:1}),gold:mat({color:0xc9a13a,metalness:.9,roughness:.3}),lamp:(()=>{const m=new THREE.MeshBasicMaterial({color:0xfff0c0});m.color.multiplyScalar(2.8);return m})(),ceilM:mat({color:0xcfc8b8,roughness:1,emissive:0x4a453c}),glass:mat({color:0x35506a,roughness:.1,metalness:.2}),lawn:mat({color:0x5d8a3c,roughness:1}),lava:mat({color:0xff6a1a,emissive:0xff3a00,emissiveIntensity:1.3,roughness:.6}),stripeR:mat({color:0xa02a22,roughness:.8}),tire:mat({color:0x151515,roughness:.9}),hub:mat({color:0xb0b4b8,roughness:.4,metalness:.3}),tail:new THREE.MeshBasicMaterial({color:0xc02018}),dump:mat({color:0x2f6a3a,roughness:.6}),mail:mat({color:0x2a4f8a,roughness:.5}),vend:mat({color:0xb02a22,roughness:.5}),crate2:mat({color:0xb89a6a,roughness:.9}),brick:triMat(mat({color:0xb07458}),brickTex,.5),whiteW:triMat(mat({color:0xe8e4da}),rockTex,.2),hplaster:triMat(mat({color:0xd8cfb4}),rockTex,.2),hadobe:triMat(mat({color:0xc9a56e}),rockTex,.2),roofR:mat({color:0x8a4332,roughness:.8}),roofG:mat({color:0x7a7e86,roughness:.8}),roofB:mat({color:0x7a5a42,roughness:.8}),asph:mat({color:0x2a2c30,roughness:.9}),stripe:mat({color:0xe8e8e0,roughness:.8}),sidew:mat({map:TX.conc(3,3),color:0xb4b2aa}),burnt:mat({color:0x1b1a19,roughness:1}),doorW:mat({map:TX.wood(1,2),color:0x7a4e2c}),brass:mat({color:0xc9a13a,metalness:.9,roughness:.3}),haz:mat({color:0xd8b020,roughness:.6}),log:mat({map:TX.wood(1,2),color:0x6a5034}),
     cars:[0x8a2a22,0x2a4f7a,0x4a4a50,0xcfcfcf].map(c=>mat({color:c,roughness:.5,metalness:.1}))};
   const ROCKM={forest:M2.rock,snow:M2.irock,desert:M2.srock,moon:M2.mrock,estate:M2.stoneW,city:M2.conc,fort:M2.stoneW},WALLM=ROCKM;
   const GE={cone:(r,h,s)=>new THREE.ConeGeometry(r,h,s||9),cyl:(a,b,h,s)=>new THREE.CylinderGeometry(a,b,h,s||8),ico:(r,d)=>new THREE.IcosahedronGeometry(r,d||1),dod:r=>new THREE.DodecahedronGeometry(r,0),sph:(r)=>new THREE.SphereGeometry(r,14,8)};
@@ -1303,6 +1303,8 @@ const OMAPS={};
       runway:(x,z,len,wd)=>{B(len,.03,wd,M2.asph,x,.055,z,1);for(let i=-Math.floor(len/12);i<=Math.floor(len/12);i++)B(5,.035,.35,M2.stripe,x+i*8,.075,z,1);B(len,.035,.3,M2.stripe,x,.075,z-wd/2+.6,1);B(len,.035,.3,M2.stripe,x,.075,z+wd/2-.6,1)},
       plane:(x,z)=>{const f=new THREE.Mesh(GE.cyl(1.6,1.6,22,14),M2.white);f.rotation.z=PI/2;f.position.set(X(x),2.4,Y(z));f.castShadow=true;scene.add(f);const nose=new THREE.Mesh(GE.cone(1.6,3.5,14),M2.white);nose.rotation.z=-PI/2;nose.position.set(X(x+12.7),2.4,Y(z));nose.castShadow=true;scene.add(nose);
         B(6,.3,28,M2.white,x-1,2.2,z);B(4,5,.3,M2.white,x-10,5,z);B(3,.3,10,M2.white,x-10,3,z);for(const sg of[-1,1]){const e=new THREE.Mesh(GE.cyl(.8,.8,3.2,10),M2.dark);e.rotation.z=PI/2;e.position.set(X(x+1),1.4,Y(z+sg*6));scene.add(e);blk(x+1,z+sg*6,.9)}rect(x-11,x+14,z-1.7,z+1.7,true)},
+      cont2:(x,z)=>SP.container(x,z,6.1,R()<.5,Math.floor(R()*6)),
+      lava:(x,z,len,a)=>{const wd=a&&a.wd||7;B(len+1.2,.05,wd+1.2,M2.dark,x,.05,z,1);B(len,.07,wd,M2.lava,x,.09,z,1);rect(x-len/2,x+len/2,z-wd/2,z+wd/2,false).noClimb=true},
       shelfS:(x,z,len,vert)=>{const g=gr0();g.position.set(X(x),0,Y(z));if(vert)g.rotation.y=PI/2;RBg(g,len,.12,.7,.03,M2.metal,0,.1,0);RBg(g,.08,2,.7,.02,M2.metal,-len/2,1,0);RBg(g,.08,2,.7,.02,M2.metal,len/2,1,0);
         for(const y of[.55,1,1.45,1.9]){RBg(g,len,.05,.7,.01,M2.metal,0,y,0);for(let i=0;i<len/.45-1;i++)if(R()<.85)RBg(g,.34,.3,.4,.04,PROD[Math.floor(R()*PROD.length)],-len/2+.4+i*.45,y+.18,0)}
         rect(vert?x-.4:x-len/2,vert?x+.4:x+len/2,vert?z-len/2:z-.4,vert?z+len/2:z+.4,true)},
@@ -1379,6 +1381,47 @@ const OMAPS={};
     if(o.foes)o.foes({fg,bf,foes,hit,band});
     const cc=cov.length;mergeStatic(sc0);
     return OMAPS[id]=STMAPS[id]={id,cx,Z,w,d,cov,doors,rects:[[cx-hw,cx+hw,Z-hd,Z+hd]],b:[cx-hw+.4,cx+hw-.4,Z-hd+.4,Z+hd-.4],spawn:o.spawn,foes,env:th==='moon'?'space':th,vac:space&&!o.ffa,grav:space&&!o.ffa,air,suit:null,nCov:cc,bg,anim,thm:th,name:o.name||id,spawns,lamps,ints,tod:o.tod||null,fixTod:!!o.fixTod,amb:o.amb||null}};
+  // ---- misión 8: el puerto (muelle → almacén → depósitos de combustible → grúas → faro → torre de mando) ----
+  omap('puerto',-5600,-100,90,190,{th:'city',tod:'dawn',seed:71,wh:8,spawn:[0,88],scene:[['tank',2,10,45],['hangar',1,12,50],['apt',2,40,70],['parking',1,10,40]],
+    lines:[{z:64,g:[-6,2],st:'wall'},{z:34,g:[8,16],st:'bulk'},{z:4,g:[-14,-6],st:'wall'},{z:-26,g:[-4,4],st:'bulk',blind:1},{z:-56,g:[0,8],st:'wall'}],
+    build:P=>{const{put,SP,M2,kz}=P;
+      for(const p of[[-22,26],[24,18],[-6,9]])kz.push([p[0]-3.5,p[0]+3.5,p[1]-3.5,p[1]+3.5]);kz.push([-9,9,-51,-33]);
+      SP.pool(-39,0,8,{wd:186});
+      put(0,'cont2',9,null,6);put(0,'crates',3,null,2);put(0,'barrels',3,null,2);put(0,'truck',2,null,3.4);put(0,'post',4,null,2);
+      put(1,'cont2',12,null,6);put(1,'crates',4,null,2);put(1,'truck',2,null,3.4);put(1,'sandbags',3,{len:5},2.2);put(1,'bin',3,null,1.4);
+      for(const p of[[-22,26],[24,18],[-6,9]]){SP.barrels(p[0]-1.2,p[1]);SP.barrels(p[0]+1.2,p[1]);SP.crates(p[0],p[1]+2.2)}
+      put(2,'cont2',7,null,6);put(2,'barrels',5,null,2);put(2,'truck',2,null,3.4);put(2,'sandbags',4,{len:5},2.2);put(2,'post',3,null,2);
+      put(3,'cont2',10,null,6);put(3,'crates',5,null,2);put(3,'dumpster',3,null,2);put(3,'sandbags',4,{len:6},2.2);put(3,'tower',2,null,3);
+      for(const sx of[-1,1])SP.sandbags(sx*8,-35,5);for(const sx of[-1,1])SP.sandbags(sx*8,-49,5);SP.sandbags(0,-52,6);SP.sandbags(0,-32,6);put(4,'cont2',6,null,6);put(4,'crates',3,null,2);put(4,'barrels',2,null,2);
+      SP.cabin(0,-82,24,14,M2.conc,M2.metal);put(5,'cont2',4,null,6,3.2);put(5,'crates',3,null,2);put(5,'sandbags',4,{len:5},2.2)},
+    foes:({fg,bf})=>{fg(0,0,6,0,.5);fg(1,1,10,1,.5);fg(2,2,8,1,.4);fg(3,3,11,2,.4);fg(4,5,6,1,.3);fg(5,6,7,2,.3);bf(0,-86,6,1,1,1);bf(-5,-80,6,0,1);bf(5,-80,6,0,1);bf(-9,-79,6,1,1);bf(9,-79,6,1,1)}});
+  // ---- misión 9: la ciudad nocturna (avenida → plaza → manzanas → rascacielos → azotea) ----
+  omap('ciudad_noche',-6000,-100,90,190,{th:'city',tod:'night',seed:73,wh:9,spawn:[0,88],scene:[['apt',6,40,70],['park',1,30,60],['shop',2,40,60],['gas',1,40,60]],
+    lines:[{z:64,g:[-4,4],st:'wall'},{z:34,g:[-6,2],st:'bulk'},{z:4,g:[6,14],st:'wall'},{z:-26,g:[-6,2],st:'bulk',blind:1},{z:-56,g:[-2,6],st:'wall'}],
+    build:P=>{const{put,SP,M2}=P;
+      SP.mass(-45,-32,40,62,13,M2.conc);SP.mass(32,45,40,62,11,M2.conc);SP.mass(-45,-32,-8,26,14,M2.conc);SP.mass(32,45,-8,22,12,M2.conc);SP.mass(-45,-32,-52,-30,12,M2.conc);SP.mass(32,45,-52,-30,13,M2.conc);
+      put(0,'car',5,null,3.6);put(0,'dumpster',2,null,2);put(0,'post',4,null,2);put(0,'sandbags',3,{len:5},2.2);put(0,'bin',3,null,1.4);
+      put(1,'car',6,null,3.6);put(1,'post',4,null,2);put(1,'busstop',1,null,3);put(1,'vending',2,null,1.8);put(1,'hydrant',2,null,1.2);put(1,'barrels',2,null,2);
+      put(2,'car',5,null,3.6);put(2,'dumpster',3,null,2);put(2,'crates',3,null,2);put(2,'post',3,null,2);put(2,'sandbags',4,{len:5},2.2);put(2,'mailbox',2,null,1.2);
+      put(3,'car',6,null,3.6);put(3,'sandbags',5,{len:6},2.2);put(3,'barrels',3,null,2);put(3,'post',3,null,2);put(3,'bench',2,{len:5},2.4);put(3,'bin',2,null,1.4);
+      put(4,'car',3,null,3.6);put(4,'sandbags',5,{len:5},2.2);put(4,'crates',4,null,2);put(4,'barrels',2,null,2);put(4,'post',2,null,2);
+      SP.cabin(0,-82,26,15,M2.conc,M2.metal);put(5,'car',2,null,3.6);put(5,'crates',3,null,2);put(5,'sandbags',4,{len:5},2.2)},
+    foes:({fg,bf})=>{fg(0,0,6,0,.5);fg(1,1,12,1,.5);fg(2,2,11,1,.4);fg(3,3,12,2,.4);fg(4,5,11,2,.3);fg(5,6,7,2,.3);bf(0,-86,6,1,1,1);bf(-5,-80,6,0,1);bf(5,-80,6,0,1);bf(-9,-79,6,1,1);bf(9,-79,6,1,1)}});
+  // ---- misión 10: el volcán (campamento → perforadora → coladas → núcleo → cráter) ----
+  omap('volcan',-6400,-100,90,190,{th:'desert',tod:'dusk',seed:79,wh:8,spawn:[0,88],scene:[['pond',0,0,0]],
+    lines:[{z:64,g:[-6,2],st:'cliff'},{z:34,g:[8,16],st:'cliff'},{z:4,g:[-14,-6],st:'cliff'},{z:-26,g:[-4,4],st:'bulk',blind:1},{z:-56,g:[-2,6],st:'cliff'}],
+    build:P=>{const{put,SP,M2,kz}=P;
+      kz.push([-3,19,38,58]);for(const p of[[-20,-6],[18,-14]])kz.push([p[0]-3.5,p[0]+3.5,p[1]-3.5,p[1]+3.5]);
+      put(0,'tent',4,null,3.4);put(0,'crates',3,null,2);put(0,'barrels',3,null,2);put(0,'rock',10,{s:[.8,1.5]});put(0,'truck',1,null,3.4);put(0,'panel',1,null,3);
+      SP.lava(-32,50,10,{wd:36});SP.lava(32,-12,10,{wd:30});SP.lava(-30,-40,9,{wd:24});
+      put(1,'rock',16,{s:[.9,1.8]});put(1,'crates',4,null,2);put(1,'barrels',3,null,2);put(1,'dish',1,null,3);put(1,'antenna',2,null,2);
+      for(const a of[-1,1]){SP.sandbags(8+a*6,48,5);SP.sandbags(8,48+a*6,5)}SP.barrels(8,48);SP.crates(8,50.4);
+      put(2,'rock',16,{s:[.9,1.8]});put(2,'ruin',4,{len:6},4);put(2,'crates',3,null,2);put(2,'sandbags',4,{len:5},2.2);put(2,'barrels',3,null,2);
+      put(3,'rock',12,{s:[.9,1.8]});put(3,'crates',5,null,2);put(3,'panel',2,null,3);put(3,'truck',2,null,3.4);put(3,'barrels',4,null,2);
+      for(const p of[[-20,-6],[18,-14]]){SP.barrels(p[0]-1.4,p[1]);SP.barrels(p[0]+1.4,p[1]);SP.panel(p[0],p[1]+2.4)}
+      put(4,'rock',18,{s:[1,2]});put(4,'sandbags',6,{len:5},2.2);put(4,'crates',3,null,2);put(4,'antenna',2,null,2);
+      SP.cabin(0,-82,26,15,M2.dark,M2.metal);put(5,'rock',10,{s:[1,1.8]},3.2);put(5,'sandbags',4,{len:5},2.2);put(5,'barrels',3,null,2)},
+    foes:({fg,bf})=>{fg(0,0,7,0,.5);fg(1,1,6,1,.5);fg(2,2,11,1,.4);fg(3,3,9,2,.4);fg(4,5,11,2,.3);fg(5,6,7,2,.3);bf(0,-86,6,1,1,1);bf(-5,-80,6,0,1);bf(5,-80,6,0,1);bf(-9,-79,6,1,1);bf(9,-79,6,1,1)}});
   // ---- bosque: campamento → río → cresta → aserradero → bosque profundo → pabellón de caza ----
   omap('bosque',-1200,-100,76,190,{th:'forest',tod:'dawn',seed:11,spawn:[0,88],
     lines:[{z:64,g:[-8,0],st:'wood'},{z:36,g:[-2,6],st:'water'},{z:8,g:[8,16],st:'cliff'},{z:-20,g:[-14,-6],st:'cliff',blind:1},{z:-52,g:[-3,5],st:'cliff'}],
@@ -1871,7 +1914,7 @@ function botShoot(b,T,d,mvd){
   if(FX){const dp=Math.hypot(b.x-px,b.z-pz);if(dp<80){v3.set(b.x,b.y+1.35,b.z);const sx=hit?0:(rnd()<.5?-1:1)*(.4+rnd()),nx=-(T.z-b.z)/d,nz=(T.x-b.x)/d;v2.set(T.x+nx*sx,T.y+1.2,T.z+nz*sx);tracer(v3,v2);sfx.botShot(dp+8)}}
   if(hit){T.hp-=area===4?imc().dmg:area===2?25:T.max*(b.type?.5:.34)*(T.type?.3:1)*(T.team===0?.25:1);T.react=Math.min(T.react,.2);T.hold=false;squadAlert(T);if(T.hp<=0)killBot(T,b,false)}}
 function killBot(v,k,head){v.st=2;v.dt=0;dropWeapon(v);if(area>=2)bloodPool(v.x,v.y,v.z);if(area===3&&v.sec===3&&v.type===1)slowMo(3.2);feed(k===PL?'Tú':k.name,v.name,k===PL?W().name:'',head);if(area===2)ffaScore(k===PL?0:k.id,v.id);else if(area===4)imKill(k,v,head);
-  if(area===3&&v.team===0&&FX)note('Baja en el equipo',v.name+' ha caído')}
+  if(area===3&&v.vip)misFail(v.name+' ha caído');else if(area===3&&v.team===0&&FX)note('Baja en el equipo',v.name+' ha caído')}
 function playerDown(b){
   if(area===4){feed(b.name,'Tú','',false);imPlayerDown(b);return}
   if(deadT>0)return;feed(b.name,'Tú','',false);
@@ -1896,7 +1939,7 @@ function updBots(dt){
     const T=b.tg,tx=T?(T===PL?px:T.x):b.x,tz=T?(T===PL?pz:T.z):b.z,dx=tx-b.x,dz=tz-b.z,d=Math.hypot(dx,dz)||1;
     if(b.hold&&T&&d<15){b.hold=false;squadAlert(b)}else if(b.hold&&b.gid&&sqA[b.gid])b.hold=false;
     b.goalT-=dt;if(!b.hold&&(b.goalT<=0||b.stuck>.5)){let best=null,cx,cz,r0,r1;
-      if(area===4&&imZoneOut(b)){cx=imMap.cx;cz=imMap.Z;r0=0;r1=Math.max(2,imZoneR()-3)}else if(area===4&&im.mode==='sd'&&im.sd.st===1&&b.team!==0){cx=im.bx;cz=im.bz;r0=0;r1=1}else if(area===2&&ffa.mode!=='ffa'&&(ffa.mode==='tdm'?!T:(!T||b.id%5<3))){const g=ffaGoalFor(b);cx=g[0];cz=g[1];r0=0;r1=g[2]}else if(b.team===0){cx=px;cz=pz;r0=2.2;r1=5}else if(T){cx=tx;cz=tz;r0=area>=3?3:b.type?8:area===2?5:9;r1=area>=3?9:b.type?16:area===2?16:22;if(b.pers&&b.pers.r0!=null){r0=b.pers.r0;r1=b.pers.r1}}else if(b.home){cx=b.hx;cz=b.hz;r0=0;r1=4}else{const B=AREAS[area].b;cx=(B[0]+B[1])/2;cz=(B[2]+B[3])/2;r0=0;r1=Math.min(B[1]-B[0],B[3]-B[2])/2}
+      if(area===4&&imZoneOut(b)){cx=imMap.cx;cz=imMap.Z;r0=0;r1=Math.max(2,imZoneR()-3)}else if(area===4&&im.mode==='sd'&&im.sd.st===1&&b.team!==0){cx=im.bx;cz=im.bz;r0=0;r1=1}else if(b.vip&&mis.esc){const E=mis.esc;cx=E.wait?b.x:E.x;cz=E.wait?b.z:E.z;r0=0;r1=E.wait?.3:1.6}else if(area===2&&ffa.mode!=='ffa'&&(ffa.mode==='tdm'?!T:(!T||b.id%5<3))){const g=ffaGoalFor(b);cx=g[0];cz=g[1];r0=0;r1=g[2]}else if(b.team===0){cx=px;cz=pz;r0=2.2;r1=5}else if(T){cx=tx;cz=tz;r0=area>=3?3:b.type?8:area===2?5:9;r1=area>=3?9:b.type?16:area===2?16:22;if(b.pers&&b.pers.r0!=null){r0=b.pers.r0;r1=b.pers.r1}}else if(b.home){cx=b.hx;cz=b.hz;r0=0;r1=4}else{const B=AREAS[area].b;cx=(B[0]+B[1])/2;cz=(B[2]+B[3])/2;r0=0;r1=Math.min(B[1]-B[0],B[3]-B[2])/2}
       for(let k=0;k<8;k++){const a=rnd()*6.283,r=r0+rnd()*(r1-r0),gx=cx+Math.cos(a)*r,gz=cz+Math.sin(a)*r;if(!botOk(gx,gz)||Math.abs(groundY(gx,gz)-b.y)>3.4)continue;best=[gx,gz];if(!T||!segBlocked(gx,gz,tx,tz))break}
       if(best){b.gx=best[0];b.gz=best[1]}b.goalT=(b.team===0?.8:2)+rnd()*2.5;b.stuck=0}
     const gx=b.gx-b.x,gz=b.gz-b.z,gd=Math.hypot(gx,gz);let mvd=0;
@@ -1932,15 +1975,15 @@ let ffaMap=null,FFA0=null,ffaForce=-1;
 // cada partida se juega en un mapa al azar: el puerto de contenedores o una de las cuatro variantes irregulares
 function ffaPick(){for(const m of[OMAPS.ffa_ciudad,OMAPS.ffa_ruinas,OMAPS.ffa_aeropuerto,OMAPS.ffa_barrio]){if(!m.fixTod)m.tod=[null,'dawn','dusk'][Math.floor(rnd()*3)];m.EE=null}if(!FFA0)FFA0={rects:AREAS[2].rects,cov:AREAS[2].cov,b:AREAS[2].b,spawns:AREAS[2].spawns};const l=[null,OMAPS.ffa_ciudad,OMAPS.ffa_ruinas,OMAPS.ffa_aeropuerto,OMAPS.ffa_barrio],M=l[ffaForce>=0?ffaForce:Math.floor(rnd()*l.length)];ffaMap=M;
   Object.assign(AREAS[2],M?{rects:M.rects,cov:M.cov,b:M.b,spawns:M.spawns}:FFA0);return M}
-function ffaZClear(){if(ffa.zg){scene.remove(ffa.zg);ffa.zg=null}ffa.zs=[]}
+function ffaZClear(){if(ffa.zg){scene.remove(ffa.zg);ffa.zg=null}ffa.zs=[];if(mis.zg){scene.remove(mis.zg);mis.zg=null}}
 // puntos de interés repartidos por el mapa a partir de los puntos de aparición
 function ffaPts(n){const A=AREAS[2].spawns.filter(c=>botOk(c[0],c[1])),B=AREAS[2].b,cx=(B[0]+B[1])/2,cz=(B[2]+B[3])/2;if(A.length<n)for(let i=0;i<n;i++){const q=spawnPt(0);A.push(q)}
   const out=[A.slice().sort((a,b)=>Math.hypot(a[0]-cx,a[1]-cz)-Math.hypot(b[0]-cx,b[1]-cz))[0]];while(out.length<n){let best=null,bd=-1;for(const c of A){const d=Math.min(...out.map(o=>Math.hypot(o[0]-c[0],o[1]-c[1])));if(d>bd){bd=d;best=c}}out.push(best)}return out}
-function ffaZMake(p,r,lab){const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:0xcccccc,transparent:true,opacity:.22,depthWrite:false,fog:false}),y=groundY(p[0],p[1]);
+function ffaZMake(p,r,lab,par){const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:0xcccccc,transparent:true,opacity:.22,depthWrite:false,fog:false}),y=groundY(p[0],p[1]);
   const disc=new THREE.Mesh(new THREE.CircleGeometry(r,32),m),ring=new THREE.Mesh(new THREE.RingGeometry(r-.35,r,40),m.clone()),beam=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,16,8,1,true),m.clone());
   disc.rotation.x=ring.rotation.x=-PI/2;disc.position.y=.08;ring.position.y=.1;beam.position.y=8;ring.material.opacity=.7;beam.material.opacity=.4;g.add(disc,ring,beam);
   if(lab){const t=ctex(64,(c,q)=>{c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.arc(q/2,q/2,q/2-2,0,7);c.fill();c.fillStyle='#fff';c.font='700 40px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(lab,q/2,q/2+2)},1,1),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,fog:false}));sp.scale.set(1.6,1.6,1);sp.position.y=5.5;g.add(sp)}
-  g.position.set(p[0],y,p[1]);ffa.zg.add(g);return{x:p[0],z:p[1],r,grp:g,g:lab,disc,ring,beam,v:0,own:-1,in:[0,0]}}
+  g.position.set(p[0],y,p[1]);(par||ffa.zg).add(g);return{x:p[0],z:p[1],r,grp:g,g:lab,disc,ring,beam,v:0,own:-1,in:[0,0]}}
 function ffaZCol(z,c){for(const o of[z.disc,z.ring,z.beam])o.material.color.setHex(c)}
 function ffaStart(){const FM=ffaPick();ffaZClear();const md=mpMode;ffa.mode=md;ffa.goal=MPM[md].g;ffa.on=true;ffa.endT=0;ffa.ts=[0,0];ffa.acc=0;ffa.sc=FFA_N.map(n=>({n,k:0,d:0}));const q=spawnPt(0);px=q[0];pz=q[1];for(let i=1;i<10;i++)ffaSpawn(i);
   if(md==='dom'||md==='hot'){ffa.zg=new THREE.Group();scene.add(ffa.zg);if(md==='dom')ffa.zs=ffaPts(3).map((p,i)=>ffaZMake(p,7,'ABC'[i]));else{ffa.pool=ffaPts(5);ffa.pi=0;ffa.hT=40;ffa.zs=[ffaZMake(ffa.pool[0],8,'★')]}ffaZCol0()}
@@ -2013,7 +2056,7 @@ function misTick(dt){if(!mis.on)return;if(STORY[stIdx].map){misTick2(dt);return}
     if(mis.breachT<=0){mis.stage=3;misC2.off=true;slowMo(2.4);const d=Math.hypot(px-(MX-9),pz+52);if(FX){sfx.boom();flashFx();boomM.position.set(MX-9,4.3,-52);boomM.userData.t=.25;boomM.userData.r=3;boomM.visible=true;burst(MX-9,4.3,-52,30,0x8a6a4a,9)}if(d<3.2){php-=35;hurtT=.4;lastHit=0;if(php<=0){php=1}}note('Puerta volada','Tres guardias y el jefe. Acaba con ellos')}}
   else if(mis.stage===3&&!misLeft(3)){mis.won=true;mis.endT=6;const m=Math.round(60*Math.max(1,S.unit)*medalMult());if(svS)svS.stat.missions++;stProg.done[0]=1;stSave();if(FX)sfx.radio();banner('Misión cumplida','El presidente Valcárcel ha caído')}
   // el equipo se recupera poco a poco y se reagrupa contigo si se queda atrás
-  for(const b of bots)if(b.team===0&&b.st===1){b.hp=Math.min(b.max,b.hp+b.max*.05*dt);const d=Math.hypot(b.x-px,b.z-pz);if(d>13||(Math.abs(b.y-pgy)>1.2&&d>5)){for(let k=0;k<10;k++){const a=rnd()*6.283,x=px+Math.cos(a)*2.4,z=pz+Math.sin(a)*2.4;if(botOk(x,z)&&Math.abs(groundY(x,z)-pgy)<.6){b.x=x;b.z=z;b.y=groundY(x,z);b.gx=x;b.gz=z;break}}}}
+  for(const b of bots)if(b.team===0&&b.st===1){b.hp=Math.min(b.max,b.hp+b.max*.05*dt);const d=Math.hypot(b.x-px,b.z-pz);if(!b.vip&&(d>13||(Math.abs(b.y-pgy)>1.2&&d>5))){for(let k=0;k<10;k++){const a=rnd()*6.283,x=px+Math.cos(a)*2.4,z=pz+Math.sin(a)*2.4;if(botOk(x,z)&&Math.abs(groundY(x,z)-pgy)<.6){b.x=x;b.z=z;b.y=groundY(x,z);b.gx=x;b.gz=z;break}}}}
 }
 // ---------- historia: argumento, conversaciones y misiones ----------
 const SP_N='Netanyahu',SP_T='Trump';
@@ -2129,10 +2172,58 @@ const STORY=[
    {type:'clear',sec:3,door:null,obj:'Limpia el cráter minero',done:['Cráter limpio','La esclusa blindada necesita una carga']},
    {type:'breach',st:[-10,-22.6,-10,-24],door:3,obj:'Vuela la esclusa blindada',done:['Esclusa volada','Quedan el campo de antenas y el módulo de mando']},
    {type:'clear',sec:5,door:4,obj:'Toma el campo de antenas',done:['Antenas tomadas','El módulo de mando está al fondo']},
-   {type:'clear',sec:6,win:true,obj:'Acaba con la Directora y su guardia'}]}];
+   {type:'clear',sec:6,win:true,obj:'Acaba con la Directora y su guardia'}]},
+ {t:'Misión 8 · El puerto',weapon:9,cine:1,waves:{0:1,1:1,3:2},d:'Objetivo: Almirante Gaviota · sabotaje y defensa',map:'puerto',boss:'Almirante Gaviota',win:'El Almirante Gaviota ha caído',start:'Muelles, almacenes, depósitos de combustible, grúas y faro. La torre de mando está al fondo.',
+  intro:[[null,'Puerto de Marea Alta · 05:20 · amanecer'],
+   ['Coronel Barragán','El Almirante Gaviota ha cerrado el puerto y cobra aduana a las gaviotas. Y a los barcos, pero eso es secundario.'],
+   ['Doctora Iturbe','Sus hombres custodian los muelles y guardan combustible en tres depósitos. Si los hacemos saltar, se queda sin suministros.'],
+   ['Sombra','¿Y la parte de volar los depósitos la hago yo?'],
+   ['Coronel Barragán','Evidentemente. Coloca las tres cargas y aléjate. Luego, a la torre de mando.'],
+   ['Doctora Iturbe','Allí tendrás que aguantar en el faro mientras forzamos la última puerta. Te mandarán refuerzos sin parar.'],
+   ['Sombra','Volar cosas y aguantar. Mi plan favorito.'],
+   [null,'Objetivo: el Almirante Gaviota, en la torre de mando del puerto. Sabotaje y defensa de una posición.']],
+  stages:[{type:'clear',sec:0,door:0,obj:'Despeja el muelle de entrada',done:['Muelle despejado','Se abre la verja de los almacenes']},
+   {type:'clear',sec:1,door:1,obj:'Limpia los almacenes',done:['Almacenes limpios','Se abre el paso a los depósitos']},
+   {type:'sabotage',pts:[[-22,26],[24,18],[-6,9]],door:2,obj:'Coloca las cargas en los tres depósitos de combustible',done:['Depósitos destruidos','El combustible arde: se abre el paso a las grúas']},
+   {type:'clear',sec:3,door:null,obj:'Despeja la zona de grúas',done:['Grúas despejadas','La puerta blindada del faro necesita una carga']},
+   {type:'breach',st:[0,-24.6,0,-26],door:3,obj:'Vuela la puerta blindada del faro',done:['Puerta volada','Aguanta en el faro mientras se abre la torre']},
+   {type:'defend',zone:[0,-42],r:9,time:45,door:4,obj:'Defiende el faro hasta que se abra la torre',done:['Faro defendido','Se abre la torre de mando']},
+   {type:'clear',sec:6,win:true,obj:'Acaba con el Almirante y su guardia'}]},
+ {t:'Misión 9 · La ciudad nocturna',weapon:14,cine:1,waves:{0:1,2:1,3:2,5:1},d:'Objetivo: Barón Neón · escolta',map:'ciudad_noche',boss:'Barón Neón',win:'El Barón Neón ha caído',start:'Avenida, plaza, manzanas y rascacielos. La azotea del Barón está al fondo.',
+  intro:[[null,'Ciudad Neón · 23:40 · lluvia fina'],
+   ['Coronel Barragán','El Barón Neón se ha hecho dueño de todas las farolas de la ciudad y cobra por cada luz que se enciende.'],
+   ['Doctora Iturbe','Tengo el código para apagar su red, pero necesito llegar a la plaza. Y no sé disparar. Bueno, sé, pero mal.'],
+   ['Sombra','Entonces te escolto yo.'],
+   ['Doctora Iturbe','No te alejes demasiado, que me pierdo hasta en mi propia calle.'],
+   ['Coronel Barragán','Si le pasa algo, se acabó la misión. Cuídala. Luego, a por el Barón, en la azotea del rascacielos.'],
+   ['Sombra','Entendido. Una escolta y una azotea. Vamos.'],
+   [null,'Objetivo: el Barón Neón, en la azotea del rascacielos. Escolta a la Doctora Iturbe hasta la plaza.']],
+  stages:[{type:'clear',sec:0,door:0,obj:'Despeja la avenida',done:['Avenida despejada','Se abre la verja de la plaza']},
+   {type:'escort',who:'Doctora Iturbe',to:[-2,39],door:1,obj:'Escolta a la Doctora Iturbe hasta la plaza',done:['Plaza alcanzada','La Doctora desactiva el cerrojo de la plaza']},
+   {type:'clear',sec:2,door:2,obj:'Despeja las manzanas',done:['Manzanas despejadas','Se abre el acceso al rascacielos']},
+   {type:'clear',sec:3,door:null,obj:'Toma el vestíbulo del rascacielos',done:['Vestíbulo tomado','La puerta de la escalera necesita una carga']},
+   {type:'breach',st:[-2,-24.6,-2,-26],door:3,obj:'Vuela la puerta de la escalera',done:['Puerta volada','Quedan la escalera y la azotea']},
+   {type:'clear',sec:5,door:4,obj:'Sube por la escalera',done:['Escalera despejada','La azotea está al fondo']},
+   {type:'clear',sec:6,win:true,obj:'Acaba con el Barón y su guardia'}]},
+ {t:'Misión 10 · El volcán',weapon:20,cine:5,waves:{0:1,2:2,3:1,5:2},d:'Objetivo: Doctor Magma · defensa y sabotaje',map:'volcan',boss:'Doctor Ignis Magma',win:'El Doctor Magma ha caído',start:'Campamento, perforadora, coladas de lava, núcleo y cráter. La sala del reactor está al fondo.',
+  intro:[[null,'Monte Caldera · 17:30 · cenizas'],
+   ['Coronel Barragán','El Doctor Ignis Magma perfora el volcán para venderle calor a la gente. Y la gente ya no puede dormir por el ruido.'],
+   ['Doctora Iturbe','Necesitamos que su perforadora aguante hasta que cargue nuestro equipo de sondeo. Defiéndela del ataque de su guardia.'],
+   ['Sombra','¿Cuánto tiempo?'],
+   ['Doctora Iturbe','Unos cuarenta segundos. Eternos, con lava alrededor.'],
+   ['Coronel Barragán','Después, dos núcleos de magma que hay que sabotear, y la sala del reactor. Cuidado con los pies: la lava no perdona.'],
+   ['Sombra','Que ponga la lava en vaso, que yo me encargo del resto.'],
+   [null,'Objetivo: el Doctor Ignis Magma, en la sala del reactor. Defensa de una posición y sabotaje.']],
+  stages:[{type:'clear',sec:0,door:0,obj:'Despeja el campamento base',done:['Campamento despejado','Se abre el paso a la perforadora']},
+   {type:'defend',zone:[8,48],r:9,time:40,door:1,obj:'Defiende la perforadora mientras carga el sondeo',done:['Sondeo completado','Se abre el camino por las coladas']},
+   {type:'clear',sec:2,door:2,obj:'Despeja las coladas de lava',done:['Coladas despejadas','Se abre el paso al núcleo']},
+   {type:'sabotage',pts:[[-20,-6],[18,-14]],door:null,obj:'Sabotea los dos núcleos de magma',done:['Núcleos destruidos','La esclusa del reactor necesita una carga']},
+   {type:'breach',st:[0,-24.6,0,-26],door:3,obj:'Vuela la esclusa del reactor',done:['Esclusa volada','Queda el cráter y la sala del reactor']},
+   {type:'clear',sec:5,door:4,obj:'Cruza el cráter',done:['Cráter despejado','La sala del reactor está al fondo']},
+   {type:'clear',sec:6,win:true,obj:'Acaba con el Doctor Magma y su guardia'}]}];
 // historia: el daño a la cabeza es una fracción de la vida del enemigo según el arma (pesados y jefes resisten más), como en el incremental
 const stHf=b=>{const w=W(),f=w.i===5?.6:w.type==='shotgun'?.125:w.ck==='sn'?1:({pis:.34,smg:.34,ar:.55,lmg:.55})[w.ck]||.4;return f*(b.type?.6:1)};
-let stIdx=0,stMap=null,stProg={done:[0,0,0,0,0,0,0]};
+let stIdx=0,stMap=null,stProg={done:[0,0,0,0,0,0,0,0,0,0]};
 try{const d=JSON.parse(localStorage.getItem('operacionAceroHistoria1'));if(d&&d.done)stProg=d}catch(e){}
 const stSave=()=>{try{localStorage.setItem('operacionAceroHistoria1',JSON.stringify(stProg))}catch(e){}};
 const BR2=STN.find(q=>q.id==='breach2');
@@ -2140,27 +2231,54 @@ const misStg=()=>STORY[stIdx].map&&stMap?STORY[stIdx].stages[mis.stage]:null;
 // la estación de la carga se coloca en la puerta de la etapa actual
 function misBr(){const s=misStg();if(s&&s.type==='breach'){const M=stMap;Object.assign(BR2,{x:M.cx+s.st[0],z:M.Z+s.st[1],lx:M.cx+s.st[2],lz:M.Z+s.st[3]})}}
 function misStart2(){const c=STORY[stIdx],M=STMAPS[c.map];stMap=M;Object.assign(AREAS[3],{rects:M.rects,cov:M.cov,b:M.b,spawns:[]});
-  mis.on=true;mis.stage=0;mis.breachT=0;mis.endT=0;mis.won=false;for(const k in sqA)delete sqA[k];wvInit(stIdx);mis.suit=!M.vac;if(M.vac){const SU=STN.find(q=>q.id==='suit'),a=M.cx+3.5,b=M.Z+82.5;Object.assign(SU,{x:a,z:b,lx:a+1.7,lz:b})}for(const d of M.doors){d.c.off=false;d.mesh.visible=true}
+  mis.on=true;mis.stage=0;mis.breachT=0;mis.endT=0;mis.won=false;mis.sx=null;mis.esc=null;for(const k in sqA)delete sqA[k];wvInit(stIdx);mis.suit=!M.vac;if(M.vac){const SU=STN.find(q=>q.id==='suit'),a=M.cx+3.5,b=M.Z+82.5;Object.assign(SU,{x:a,z:b,lx:a+1.7,lz:b})}for(const d of M.doors){d.c.off=false;d.mesh.visible=true}
   px=M.cx+M.spawn[0];pz=M.Z+M.spawn[1];yaw=0;
   for(const e of M.foes){const ps=e[4]?PERS[e[5]?2:1]:imPers();mkBot({type:e[4]||0,team:1,x:M.cx+e[0],z:M.Z+e[1],sec:e[2],hold:e[3],home:1,name:e[5]?c.boss:e[4]?'Pesado':e[2]===0?'Vigilante':'Guardia',pers:ps,gid:e[6],wi:enemyWeapon(e[2],ps,e[4],e[5])})}
   [['Vega',-2.4,.5],['Rojas',2.4,.5],['Mora',0,1.6]].forEach(a=>mkBot({team:0,x:px+a[1],z:pz+a[2],name:a[0],mat:BM.ally}));
   misBr()}
-function misAdvance(c,st){if(st.door!=null){const d=stMap.doors[st.door];d.c.off=true;d.mesh.visible=false}
+function misAdvance(c,st){if(mis.zg){scene.remove(mis.zg);mis.zg=null}mis.sx=null;if(st.door!=null){const d=stMap.doors[st.door];d.c.off=true;d.mesh.visible=false}
   if(st.win){mis.won=true;mis.endT=6;if(svS)svS.stat.missions++;stProg.done[stIdx]=1;stSave();if(FX)sfx.radio();banner('Misión cumplida',c.win);return}
   mis.stage++;if(FX)sfx.radio();note(st.done[0],st.done[1]);misBr()}
 // el equipo se recupera poco a poco y se reagrupa contigo si se queda atrás
-function misAllies(dt){for(const b of bots)if(b.team===0&&b.st===1){b.hp=Math.min(b.max,b.hp+b.max*.05*dt);const d=Math.hypot(b.x-px,b.z-pz);if(d>13||(Math.abs(b.y-pgy)>1.2&&d>5)){for(let k=0;k<10;k++){const a=rnd()*6.283,x=px+Math.cos(a)*2.4,z=pz+Math.sin(a)*2.4;if(botOk(x,z)&&Math.abs(groundY(x,z)-pgy)<.6){b.x=x;b.z=z;b.y=groundY(x,z);b.gx=x;b.gz=z;break}}}}}
+function misAllies(dt){for(const b of bots)if(b.team===0&&b.st===1){b.hp=Math.min(b.max,b.hp+b.max*.05*dt);const d=Math.hypot(b.x-px,b.z-pz);if(!b.vip&&(d>13||(Math.abs(b.y-pgy)>1.2&&d>5))){for(let k=0;k<10;k++){const a=rnd()*6.283,x=px+Math.cos(a)*2.4,z=pz+Math.sin(a)*2.4;if(botOk(x,z)&&Math.abs(groundY(x,z)-pgy)<.6){b.x=x;b.z=z;b.y=groundY(x,z);b.gx=x;b.gz=z;break}}}}}
 function misTick2(dt){const c=STORY[stIdx],st=c.stages[mis.stage];
   if(mis.endT>0){mis.endT-=dt;if(mis.endT<=0)travel(0);return}
   wvTick(dt);
+  if(st.type==='defend'||st.type==='sabotage'||st.type==='escort'){if(!mis.sx)mis.sx=misSx(st);misSpecial(dt,st,c)}
   if(stMap.vac&&!mis.suit&&!inAir(px,pz)){php-=7*dt;hurtT=Math.max(hurtT,.2);lastHit=0;tip('vac','Sin traje','Fuera del transbordador no hay aire: ponte el traje o vuelve dentro');if(php<=0)playerDown({name:'El vacío',id:0})}
   if(st.type==='suit'){if(mis.suit)misAdvance(c,st)}
   else if(st.type==='clear'&&!misLeft(st.sec))misAdvance(c,st);
   else if(st.type==='breach'&&mis.breachT>0){const q=Math.ceil(mis.breachT*2);mis.breachT-=dt;if(Math.ceil(mis.breachT*2)<q&&FX)tone(1800,1800,.05,'square',.08);
     if(mis.breachT<=0){const d=stMap.doors[st.door],dd=Math.hypot(px-d.x,pz-d.z);if(FX){sfx.boom();flashFx();boomM.position.set(d.x,1.6,d.z);boomM.userData.t=.25;boomM.userData.r=3;boomM.visible=true;burst(d.x,1.6,d.z,30,0x8a6a4a,9)}slowMo(2.4);if(dd<3.2){php-=35;hurtT=.4;lastHit=0;if(php<=0)php=1}misAdvance(c,st)}}
   misAllies(dt)}
-function misObj2(){if(mis.won)return 'Misión cumplida';const st=STORY[stIdx].stages[mis.stage];return st.type==='breach'?(mis.breachT>0?'Carga colocada · '+Math.ceil(mis.breachT):st.obj):st.type==='suit'?st.obj:st.obj+' · quedan '+misLeft(st.sec)}
-function misHud2(){let al=0;for(const b of bots)if(b.team===0&&b.st===1)al++;return `${STORY[stIdx].t.split(' · ')[1]}<br>Etapa <b>${mis.stage+1} / ${STORY[stIdx].stages.length}</b><br>Equipo en pie: <b>${al} / 3</b>`+(stMap&&stMap.vac?`<br>Traje: <b>${mis.suit?'puesto':'sin poner'}</b>`:'')}
+function misObj2(){if(mis.won)return 'Misión cumplida';const st=STORY[stIdx].stages[mis.stage],X=mis.sx;return st.type==='breach'?(mis.breachT>0?'Carga colocada · '+Math.ceil(mis.breachT):st.obj):st.type==='suit'?st.obj:
+  st.type==='defend'?st.obj+' · '+Math.ceil(Math.max(0,X?X.t:st.time))+' s'+(X&&X.out>1?' · ¡vuelve a la zona!':''):
+  st.type==='sabotage'?st.obj+' · '+(X?X.pts.filter(p=>p.ok).length:0)+' / '+st.pts.length+(X&&X.boom>0?' · ¡detonación en '+Math.ceil(4-X.boom)+'!':''):
+  st.type==='escort'?st.obj+' · '+(mis.esc?Math.round(Math.hypot(mis.esc.b.x-mis.esc.x,mis.esc.b.z-mis.esc.z)):0)+' m'+(mis.esc&&mis.esc.wait?' · ¡espérala!':''):
+  st.obj+' · quedan '+misLeft(st.sec)}
+// ---------- objetivos especiales: defender una zona, sabotear con cargas, escoltar a una aliada ----------
+function misFail(msg){if(mis.endT>0||mis.won||deadT>0)return;if(FX)sfx.down();banner('Misión fallida',msg);deathStart(()=>travel(0))}
+function misSx(st){const M=stMap,mk=(p,r,l)=>{if(!mis.zg){mis.zg=new THREE.Group();scene.add(mis.zg)}return ffaZMake([M.cx+p[0],M.Z+p[1]],r,l,mis.zg)};
+  if(st.type==='defend')return{t:st.time,sp:3,z:mk(st.zone,st.r||8,'★'),x:M.cx+st.zone[0],zz:M.Z+st.zone[1],r:st.r||8,out:0};
+  if(st.type==='sabotage')return{pts:st.pts.map((p,i)=>({x:M.cx+p[0],z:M.Z+p[1],pr:0,ok:false,h:mk(p,2.4,String(i+1))})),boom:0};
+  const b=mkBot({team:0,x:px+2,z:pz+2,name:st.who,mat:BM.ally});b.hp=b.max=450;b.vip=true;mis.esc={b,x:M.cx+st.to[0],z:M.Z+st.to[1],wait:false,lx:b.x,lz:b.z,lt:0};if(FX)note(st.who,'se une a ti: protégela y acompáñala hasta el punto marcado');return{h:mk(st.to,3.2,'▶')}}
+function misSpecial(dt,st,c){const X=mis.sx,M=stMap;
+  if(st.type==='defend'){const inn=Math.hypot(px-X.x,pz-X.zz)<X.r;if(inn){X.t-=dt;X.out=0}else X.out+=dt;ffaZCol(X.z,inn?0x4a9bff:0xffc83a);
+    X.sp-=dt;if(X.sp<=0){X.sp=inn?7:11;let al=0;for(const b of bots)if(b.team===1&&b.st===1&&b.tag==='att')al++;
+      if(al<9){for(let i=0;i<3;i++)for(let k=0;k<25;k++){const a=rnd()*6.283,r=24+rnd()*14,x=X.x+Math.cos(a)*r,z=X.zz+Math.sin(a)*r;if(x<M.b[0]||x>M.b[1]||z<M.b[2]||z>M.b[3]||!botOk(x,z)||Math.abs(groundY(x,z)-pgy)>3)continue;
+          const ps=imPers(),b=mkBot({type:rnd()<.12?1:0,team:1,x,z,sec:0,name:'Atacante',pers:ps,wi:enemyWeapon(2,ps,0,0)});b.tag='att';break}if(FX)sfx.radio()}}
+    if(X.out>1)tip('def','Fuera de la zona','El tiempo solo corre mientras estás dentro del círculo');
+    if(X.t<=0)misAdvance(c,st)}
+  else if(st.type==='sabotage'){let left=0;for(const p of X.pts){if(p.ok)continue;left++;const d=Math.hypot(px-p.x,pz-p.z);if(d<2.6){p.pr=Math.min(1,p.pr+dt/2.6);if(FX&&rnd()<dt*8)tone(900+p.pr*900,900+p.pr*900,.04,'square',.04)}else p.pr=Math.max(0,p.pr-dt*1.2);
+      ffaZCol(p.h,p.pr>0?0xffc83a:0xe04a3a);if(p.pr>=1){p.ok=true;left--;ffaZCol(p.h,0x6ad06a);if(FX){sfx.radio();note('Carga colocada',X.pts.filter(q=>q.ok).length+' de '+X.pts.length)}}}
+    if(!left){X.boom+=dt;if(X.boom===dt&&FX)note('Cargas colocadas','¡Aléjate! Detonación en 4 segundos');
+      if(X.boom>=4){for(const p of X.pts){if(FX){boomM.position.set(p.x,1.2,p.z);boomM.userData.t=.25;boomM.userData.r=4;boomM.visible=true;burst(p.x,1.2,p.z,24,0x8a6a4a,10)}if(Math.hypot(px-p.x,pz-p.z)<5){php-=30;hurtT=.4;lastHit=0;if(php<=0)php=1}}if(FX){sfx.boom();flashFx()}slowMo(2);misAdvance(c,st)}}}
+  else if(st.type==='escort'){const e=mis.esc;if(!e)return;const b=e.b;if(b.st!==1){misFail(st.who+' ha caído');return}
+    e.wait=Math.hypot(b.x-px,b.z-pz)>13;e.lt+=dt;
+    if(e.lt>3){if(!e.wait&&Math.hypot(b.x-e.lx,b.z-e.lz)<.6){const dx=e.x-b.x,dz=e.z-b.z,dd=Math.hypot(dx,dz)||1,tx=b.x+dx/dd*3,tz=b.z+dz/dd*3;if(botOk(tx,tz)){b.x=tx;b.z=tz;b.y=groundY(tx,tz)}}e.lx=b.x;e.lz=b.z;e.lt=0}
+    if(e.wait)tip('esc','Espera a la escoltada','Se detiene si te alejas más de 13 m: acompáñala');
+    if(Math.hypot(b.x-e.x,b.z-e.z)<3.4){b.vip=false;mis.esc=null;misAdvance(c,st)}}}
+function misHud2(){let al=0;for(const b of bots)if(b.team===0&&b.st===1&&!b.vip)al++;return `${STORY[stIdx].t.split(' · ')[1]}<br>Etapa <b>${mis.stage+1} / ${STORY[stIdx].stages.length}</b><br>Equipo en pie: <b>${al} / 3</b>`+(stMap&&stMap.vac?`<br>Traje: <b>${mis.suit?'puesto':'sin poner'}</b>`:'')}
 // ---------- selector de misiones ----------
 function storyRender(){const P=$('#pn-story');P.querySelectorAll('button[data-a^="stm:"],button[data-a="stlock"]').forEach(e=>e.remove());const back=P.querySelector('button[data-a="back"]');
   STORY.forEach((c,i)=>{const lock=i>0&&!stProg.done[i-1],b=document.createElement('button');b.dataset.a=lock?'stlock':'stm:'+i;b.innerHTML=`${c.t}${stProg.done[i]?' ✓':''}<small>${lock?'Completa la misión anterior para desbloquearla':c.d}</small>`;if(lock)b.style.opacity='.5';P.insertBefore(b,back)});
@@ -3010,7 +3128,7 @@ function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math
   if(state!=='pause'){autoQ(raw);update(dt*k);uiAcc+=dt;if(uiAcc>.06){uiAcc=0;hud();tcHud()}saveAcc+=dt;if(saveAcc>15){saveAcc=0;saveMode()}}render(dt*k)}
 requestAnimationFrame(loop);
 window.G={get S(){return S},set S(v){S=v},update,render,hud,tryFire,keyR,startClean,startReload,buyCal,buyW,buyAtt,buyArm,equip,swapW,buySkill,buyPas,claim,targets,bots,WEAPONS,ATT,ARM,CLS,SK,CH,PAS,CAMOS,COV,skCost,calCost,pasCost,shotDmg,magSize,tArmor,tHP,tReward,fresh,resetRun,medalsFor,
-  chDone:i=>chDone(CH[i]),pasRate,openMenu,closeMenu,menuBack,menuMove,menuAct,nearStation,interact,killBot,startStory,cineNext,get cine(){return cine},jump,kb,get POST(){return POST},ffaPick,setFfa(i){ffaForce=i},get ffaMap(){return ffaMap},get ffa(){return ffa},get info(){return renderer.info},get scene(){return scene},get bots(){return bots},setMp(m){mpMode=m},wvTick,OMAPS,get mis(){return mis},inAir,get drops(){return drops},pickDrop,nearDrop,dropWeapon,enemyWeapon,wmOf,travel,spawnBot,clearBots,flipCoin,bLevel,zone,level,houseOpen,okPos,botOk,segBlocked,mmShow,mmMove,mmAct,mmBack,newGame,pause,save,load,placePlayer,
+  chDone:i=>chDone(CH[i]),pasRate,openMenu,closeMenu,menuBack,menuMove,menuAct,nearStation,interact,killBot,startStory,cineNext,get cine(){return cine},jump,kb,get POST(){return POST},ffaPick,setFfa(i){ffaForce=i},get ffaMap(){return ffaMap},get ffa(){return ffa},get stIdx(){return stIdx},get stMap(){return stMap},get info(){return renderer.info},get scene(){return scene},get bots(){return bots},setMp(m){mpMode=m},wvTick,OMAPS,get mis(){return mis},inAir,get drops(){return drops},pickDrop,nearDrop,dropWeapon,enemyWeapon,wmOf,travel,spawnBot,clearBots,flipCoin,bLevel,zone,level,houseOpen,okPos,botOk,segBlocked,mmShow,mmMove,mmAct,mmBack,newGame,pause,save,load,placePlayer,
   get flipT(){return flipT},get gun(){return gun},raw(){renderer.render(scene,camera)},get gst(){return gst},get state(){return state},get area(){return area},get php(){return php},set php(v){php=v},get p(){return{px,pz,yaw,area}},setFX(v){FX=v},play(){if(mode==='menu')mode='sv';started=true;state='play';$('#mm').classList.add('off')},
   pos(x,z,y,p){px=x;pz=z;if(y!==undefined)yaw=y;if(p!==undefined)pitch=p},setArea(a){area=a},setAds(v){kb.ads=v},setModels,loadModels,MODELS,get modelsOn(){return modelsOn},applyGfx,syncSet,get crouch(){return crouch},get hasEnv(){return !!ENV},startSV,startTemp,startInc,toMenu,imStart,imMapSet,STORY,STMAPS,get stIdx(){return stIdx},set stIdx(v){stIdx=v},get stProg(){return stProg},get mis(){return mis},misTick2,imStars,imMult,IM_MS,IM_ACH,imAch,imPrestige,imZoneR,imMech,PERS,IM_BASE,get imDeath2(){return im.tmp},imPick,IM_MAPS,imPreview,playerDown,get deadT(){return deadT},get imShield(){return imShield},imToLobby,lobbyAct,lobbyRender,im,IM_MODES,IM_WEAPONS,IM_HACKS,IMAPS,get incP(){return incP},get imDeath(){return imDeath},get imMap(){return imMap},LOADS,get mode(){return mode},slowMo,banner,get slowT(){return slowT},setNV,mis,ffa,feed,mkBot,misLeft,groundY,AREAS,get dark(){return dark},get sprint(){return sprint},get pgy(){return pgy},setCrouch(v){kb.crouch=v},setTouch,tc,tcHud,jump,get eye(){return eyeH()},padTest(dt){pollPad(dt)},key(c,d){dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c}))},
   aim(t,off,h){const dx=t.x+(off||0)-px,dy=(h!==undefined?h:t.y)-eyeH(),dz=t.z-pz;yaw=Math.atan2(-dx,-dz);pitch=Math.atan2(dy,Math.hypot(dx,dz));kick=0;bloom=0;moving=0}};
