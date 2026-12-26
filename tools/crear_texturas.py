@@ -294,9 +294,43 @@ def alu(r):
 T = dict(asfalto=asfalto, acera=acera, hormigon=hormigon, ladrillo=ladrillo, revoco=revoco, tejado=tejado, madera=madera, parque=parque, metal=metal, lona=lona, cesped=cesped, tierra=tierra, fachada=fachada,
          hojas=hojas, hojarasca=hojarasca, nieve=nieve, arena=arena, luna=luna, roca=roca, corteza=corteza, piedra=piedra, marmol=marmol, chapa=chapa, losa=losa, alu=alu, yeso=yeso)
 
+# ---------- detalle de soldados y armas: seis capas neutras de 512² en una tira (tela, cordura, metal, polímero, piel/cuero, madera) ----------
+def d_tela(r):
+    a = np.sin(U * 128 * 2 * np.pi); b = np.sin(V * 128 * 2 * np.pi); tr = np.where(((U * 128).astype(int) + (V * 128).astype(int)) % 2 == 0, np.abs(a), np.abs(b)); rip = np.maximum(suave(.93, 1, np.cos(U * 16 * 2 * np.pi)), suave(.93, 1, np.cos(V * 16 * 2 * np.pi)))
+    wx = (ruido(r, 1, 9, 1.2) - .5) * .3; ar = 1 - np.abs(deforma(ruido(r, 2, 9, 1, .5, 1.3), wx, wx.T) - .5) * 2; ar = suave(.55, 1, ar); big = ruido(r, 1, 6, 1); med = ruido(r, 6, 50, 1); man = suave(.6, .8, ruido(r, 2, 26, 1.2))
+    return .52 + (tr - .6) * .09 + rip * .04 + (ar - .4) * .16 + (big - .5) * .22 + (med - .5) * .14 - man * .14, tr * .5 + rip * .5 + ar * 7 + med * 1.6, .93 - .08 * man, 2.6
+def d_cordura(r):
+    n = 64; h1 = np.abs(np.sin(U * n * np.pi)); h2 = np.abs(np.sin(V * n * np.pi)); t = np.where(((U * n).astype(int) + (V * n).astype(int)) % 2 == 0, h1 ** .5, h2 ** .5); big = ruido(r, 1, 7, 1); med = ruido(r, 8, 60, .9); des = suave(.6, .85, ruido(r, 3, 40, 1)); pol = ruido(r, 60, 400, .3)
+    return .46 + (t - .7) * .24 + (big - .5) * .2 + (med - .5) * .14 + des * .16 + (pol - .5) * .1, t * 1.7 + med * 1.2, .88 - .1 * des, 3
+def d_metal(r):
+    big = ruido(r, 1, 7, 1); med = ruido(r, 8, 70, .8); fin = ruido(r, 60, 500, .2, 1, .14); hue = suave(.52, .75, ruido(r, 2, 14, 1.2)); ara = np.zeros((Q, Q))
+    for i in range(190):
+        x0, y0, a, L = r.random(), r.random(), r.normal(0, .35 if i % 3 else 1.2), .02 + .16 * r.random() ** 2; t = np.linspace(0, L, int(L * Q * 1.5)); c = .4 + .6 * r.random()
+        for o in (0, 1): ara[((y0 + t * np.sin(a)) * Q + o * (i % 4 == 0)).astype(int) % Q, ((x0 + t * np.cos(a)) * Q).astype(int) % Q] = c
+    return .47 + (big - .5) * .16 + (med - .5) * .08 + (fin - .5) * .1 + ara * .34, fin * .35 - ara * .9 + med * .3, .62 + (big - .5) * .3 + (fin - .5) * .16 - .22 * hue + ara * .1, 2
+def d_poli(r):
+    d1, d2, c = celdas(r, 150); gr = suave(.75, .15, d1); big = ruido(r, 1, 7, 1); med = ruido(r, 8, 60, 1); ara = suave(.72, .8, ruido(r, 4, 160, .7, 1.6, .25)); bri = suave(.55, .75, ruido(r, 2, 12, 1.2))
+    return .48 + (gr - .5) * .1 + (big - .5) * .14 + (med - .5) * .08 + ara * .14, gr * 1.1 * (1 - .5 * bri) - ara * .4, .84 - .24 * bri + .06 * ara, 2.6
+def d_piel(r):
+    d1, d2, c = celdas(r, 70); e = suave(.0, .22, d2 - d1); big = ruido(r, 1, 7, 1); med = ruido(r, 7, 60, 1); fin = ruido(r, 120, 500, 0); pl = 1 - np.abs(ruido(r, 2, 14, 1, 1, .4) - .5) * 2; pl = suave(.8, 1, pl)
+    return .5 + (e - .8) * .12 + (big - .5) * .2 + (med - .5) * .16 + (fin - .5) * .05 - pl * .07, e * 1.1 + med * 1.2 - pl * 1.4, .74 + (med - .5) * .2 - .1 * e, 2.4
+def d_madera(r):
+    wy = (ruido(r, 1, 8, 1.4, 1, .5) - .5) * .12; ve = deforma(ruido(r, 3, 60, .7, 1, .06), 0 * wy, wy); fin = ruido(r, 40, 500, .3, 1, .05); ani = .5 + .5 * np.sin((V + wy * 1.6) * 14 * 2 * np.pi); big = ruido(r, 1, 6, 1); por = suave(.68, .8, fin)
+    return .5 + (ve - .5) * .42 + (ani - .5) * .16 + (fin - .5) * .16 + (big - .5) * .12 - por * .14, ve * 1.1 - por * 1.3 + fin * .4, .62 + .2 * por + (big - .5) * .14, 2.2
+
+def detalle(out):
+    q = Q // 2; med = lambda a: a.reshape(q, 2, q, 2).mean((1, 3)); L, N = [], []
+    for f in (d_tela, d_cordura, d_metal, d_poli, d_piel, d_madera):
+        g, h, ro, k = f(np.random.default_rng(zlib.crc32(f.__name__.encode()))); g, h, ro = med(g), med(h), med(ro); g = g - g.mean() + .5
+        dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k * .25; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k * .25; l = np.sqrt(dx * dx + dy * dy + 1)
+        L.append(g); N.append(np.stack([-dx / l * .5 + .5, -dy / l * .5 + .5, ro], -1))   # sin voltear: G es la pendiente hacia abajo de la imagen
+    for s, a in (('c', np.concatenate(L)), ('n', np.concatenate(N))):
+        p = f'{out}/detalle_{s}.webp'; Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(p, quality=82, method=5); print(p, os.path.getsize(p) // 1024, 'KB', flush=True)
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else 'assets/tex'; os.makedirs(out, exist_ok=True); tot = 0
-    for n in sys.argv[2:] or T:
+    if len(sys.argv) < 3 or 'detalle' in sys.argv[2:]: detalle(out)
+    for n in [a for a in sys.argv[2:] if a != 'detalle'] if len(sys.argv) > 2 else T:
         col, h, ro, k = T[n](np.random.default_rng(zlib.crc32(n.encode())))
         # el hueco se oscurece un poco (oclusión) a partir de la propia altura
         F = np.fft.fft2(h); f = np.fft.fftfreq(Q) * Q; bl = np.fft.ifft2(F * np.exp(-(f[None, :] ** 2 + f[:, None] ** 2) / (2 * 40 ** 2))).real
