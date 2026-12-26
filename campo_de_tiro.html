@@ -1587,20 +1587,21 @@ const camoTex=[null,
 const baseCol=[0x2a2c2b,0x7a7d7c,0x23261f,0x33373c,0x4a3626,0x1f231c,0x4f4a3a,0x22261f,0x2a3320,0x2d2d2d,0x363c2b,0x48553a,0x30353a,0x2c3029,0x3a4033];
 // arma en mano
 let gun=null,gunKey='',muzzle=null,mflash=null,scopeOn=false;
-function buildGun(){
-  if(gun)camera.remove(gun);const w=W(),ty=w.type,Lb=w.len,wd=Math.min(.05,w.thick*.62);gun=new THREE.Group();
+// con bare=true fabrica solo el arma (sin manos, accesorios ni camuflaje), con menos caras, para los soldados y el suelo
+function buildGun(bare){
+  if(gun&&!bare)camera.remove(gun);const w=W(),ty=w.type,Lb=w.len,wd=Math.min(.05,w.thick*.62);gun=new THREE.Group();
   const cm=camoTex[S.camo]?mat({map:camoTex[S.camo],roughness:S.camo===7?.35:.6,metalness:S.camo===7?.9:.25}):mat({color:w.col,roughness:.55,metalness:.35}),
     dk=mat({color:0x17181a,roughness:.45,metalness:.7}),pol=mat({color:0x1f201f,roughness:.85}),gl=mat({color:0x23261f,roughness:.95}),sl=mat({color:0x3a402e,roughness:1}),lens=mat({color:0x1a2a3a,roughness:.1,metalness:.9});
   const add=m=>{gun.add(m);return m};
   // perfil lateral [u hacia delante, v hacia arriba] extruido a lo ancho, con bisel
   const ext=(pts,width,m,bv)=>{const sh=new THREE.Shape();pts.forEach((q,i)=>{if(q.length===4)sh.quadraticCurveTo(q[2],q[3],q[0],q[1]);else if(i)sh.lineTo(q[0],q[1]);else sh.moveTo(q[0],q[1])});
-    const e=bv===undefined?.003:bv,dp=Math.max(.002,width-2*e),g=new THREE.ExtrudeGeometry(sh,{depth:dp,bevelEnabled:true,bevelThickness:e,bevelSize:e,bevelSegments:2,curveSegments:10});g.translate(0,0,-dp/2);g.rotateY(Math.PI/2);
+    const e=bare?0:bv===undefined?.003:bv,dp=Math.max(.002,width-2*e),g=new THREE.ExtrudeGeometry(sh,bare?{depth:dp,bevelEnabled:false,curveSegments:3}:{depth:dp,bevelEnabled:true,bevelThickness:e,bevelSize:e,bevelSegments:2,curveSegments:10});g.translate(0,0,-dp/2);g.rotateY(Math.PI/2);
     const uv=g.attributes.uv.array;for(let i=0;i<uv.length;i++)uv[i]*=5;return add(new THREE.Mesh(g,m))};
-  const tube=(r,len,u0,v,m,segs,rRear,x)=>{const g=new THREE.CylinderGeometry(rRear===undefined?r:rRear,r,len,segs||18);g.rotateX(Math.PI/2);const o=new THREE.Mesh(g,m);o.position.set(x||0,v,-(u0+len/2));return add(o)};
+  const tube=(r,len,u0,v,m,segs,rRear,x)=>{const g=new THREE.CylinderGeometry(rRear===undefined?r:rRear,r,len,bare?Math.max(5,(segs||18)>>1):segs||18);g.rotateX(Math.PI/2);const o=new THREE.Mesh(g,m);o.position.set(x||0,v,-(u0+len/2));return add(o)};
   const bx=(a,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,h,d),m);o.position.set(x,y,z);return add(o)};
-  const ball=(r,m,x,y,z,a,b,c)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.position.set(x,y,z);o.scale.set(a||1,b||1,c||1);return add(o)};
+  const ball=(r,m,x,y,z,a,b,c)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,bare?6:14,bare?4:10),m);o.position.set(x,y,z);o.scale.set(a||1,b||1,c||1);return add(o)};
   const V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=V(0,1,0);
-  const limb=(a,b,r,m)=>{const d=b.clone().sub(a),len=d.length(),o=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,5,12),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,d.normalize());return add(o)};
+  const limb=(a,b,r,m)=>{const d=b.clone().sub(a),len=d.length(),o=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,bare?1:5,bare?5:12),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,d.normalize());return add(o)};
   const guard=(u,v,r)=>{const g=new THREE.TorusGeometry(r,.0032,6,14,Math.PI);g.rotateZ(Math.PI);g.rotateY(Math.PI/2);const o=new THREE.Mesh(g,dk);o.position.set(0,v,-u);return add(o)};
   const ring=(r,u,v,m)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,.0028,8,22),m);o.position.set(0,v,-u);return add(o)};
   const grip=()=>{ext([[.012,-.03],[.052,-.03],[.036,-.125],[-.004,-.12]],wd*.8,pol,.005);guard(.078,-.031,.02);bx(.004,.02,.005,dk,0,-.042,-.074).rotation.x=-.3};
@@ -1611,7 +1612,7 @@ function buildGun(){
   const Bx=(len,h,wid,m,u0,vc,x)=>bx(wid,h,len,m,x||0,vc,-(u0+len/2));
   const extH=(pts,holes,width,m,bv)=>{const sh=new THREE.Shape();pts.forEach((q,i)=>{if(q.length===4)sh.quadraticCurveTo(q[2],q[3],q[0],q[1]);else if(i)sh.lineTo(q[0],q[1]);else sh.moveTo(q[0],q[1])});
     for(const h of holes){const hp=new THREE.Path();h.forEach((q,i)=>i?hp.lineTo(q[0],q[1]):hp.moveTo(q[0],q[1]));sh.holes.push(hp)}
-    const e=bv===undefined?.003:bv,dp=Math.max(.002,width-2*e),g=new THREE.ExtrudeGeometry(sh,{depth:dp,bevelEnabled:true,bevelThickness:e,bevelSize:e,bevelSegments:2,curveSegments:10});g.translate(0,0,-dp/2);g.rotateY(Math.PI/2);
+    const e=bare?0:bv===undefined?.003:bv,dp=Math.max(.002,width-2*e),g=new THREE.ExtrudeGeometry(sh,bare?{depth:dp,bevelEnabled:false,curveSegments:3}:{depth:dp,bevelEnabled:true,bevelThickness:e,bevelSize:e,bevelSegments:2,curveSegments:10});g.translate(0,0,-dp/2);g.rotateY(Math.PI/2);
     const uv=g.attributes.uv.array;for(let i=0;i<uv.length;i++)uv[i]*=5;return add(new THREE.Mesh(g,m))};
   const rail=(u0,len,v,wf)=>{Bx(len,.007,wd*(wf||.5),dk,u0,v);for(let u=u0+.006;u<u0+len-.006;u+=.013)Bx(.006,.004,wd*(wf||.5)*1.12,dk,u,v+.0055)};
   const recv=(len,top,m,bot)=>ext([[0,bot||-.03],[len,bot||-.03],[len,top-.008],[len-.02,top],[0,top],[-.012,top-.018]],wd,m||cm);
@@ -1749,6 +1750,7 @@ function buildGun(){
     bx(.09,.12,.16,pol,-.09,-.03,-.06);limb(V(-.03,.05,-.02),V(-.03,.09,-.06),.006,dk);limb(V(.03,.05,-.02),V(.03,.09,-.06),.006,dk);limb(V(-.03,.09,-.06),V(.03,.09,-.06),.009,pol);
     ext([[-.06,-.04],[-.02,-.04],[-.03,-.13],[-.07,-.125]],wd*.8,pol,.005);sy=.11;muz=[.16+Lb,0];gripU=-.045;gripV=-.085;supU=.06;supV=.1;
   }
+  if(bare)return{gripU,gripV,muz,supU,supV};
   // accesorios visibles
   if(hasAtt('sup')){tube(.017,.17,muz[0]-.012,muz[1],dk,16);tube(.0185,.012,muz[0]-.012,muz[1],pol,16);muz=[muz[0]+.155,muz[1]]}else if(hasAtt('brake')){bx(.03,.022,.036,dk,0,muz[1],-(muz[0]+.014));bx(.034,.008,.01,pol,0,muz[1],-(muz[0]+.014))}
   if(hasAtt('grip')&&ty!=='pistol'&&ty!=='launcher'&&ty!=='minigun'){bx(.024,.09,.028,pol,0,-.075,-supU);bx(.03,.012,.034,dk,0,-.03,-supU)}
@@ -1769,6 +1771,22 @@ function buildGun(){
   mflash=new THREE.Mesh(new THREE.SphereGeometry(.02+w.thick*.35,10,8),new THREE.MeshBasicMaterial({color:0xffdc90,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));mflash.position.copy(muzzle.position);mflash.visible=false;gun.add(mflash);
   gun.userData={sy:sy+.004,hz:ty==='pistol'?-.4:-.3,az:ty==='pistol'?-.36:-.41};gun.position.set(.16,-.16,gun.userData.hz);if(ENV)gun.traverse(o=>{if(o.material&&o.material.isMeshStandardMaterial){o.material.envMap=ENV;o.material.envMapIntensity=gunEnv}});camera.add(gun);gunKey=gk();
 }
+// ---------- armas de mundo: el modelo exacto de cada arma fundido en una sola malla con color por cara ----------
+const WGUN={},wgM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,metalness:.25}),texPx=new Map();
+function texSample(t){let q=texPx.get(t);if(q)return q;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(t.image,0,0,128,128);const d=x.getImageData(0,0,128,128).data,C=new THREE.Color();
+  q=(u,v,out)=>{u-=Math.floor(u);v-=Math.floor(v);if(!t.flipY)v=1-v;const k=((127-Math.min(127,v*128|0))*128+Math.min(127,u*128|0))*4;C.setRGB(d[k]/255,d[k+1]/255,d[k+2]/255,THREE.SRGBColorSpace);return out.multiply(C)};texPx.set(t,q);return q}
+function worldGun(wi){const key=wi+(modelsOn?'m':'');if(WGUN[key])return WGUN[key];
+  const sv=[gun,S.weapon,S.camo,S.att];S.weapon=wi;S.camo=0;S.att={};let info,g;try{info=buildGun(true);g=gun}finally{gun=sv[0];S.weapon=sv[1];S.camo=sv[2];S.att=sv[3]}
+  g.updateMatrixWorld(true);let n=0;g.traverse(o=>{if(o.isMesh)n+=(o.geometry.index||o.geometry.attributes.position).count/3});
+  // los modelos muy densos se simplifican ajustando los vértices a una rejilla fina
+  const q=n>5000?.007:n>2200?.005:0,P=[],N=[],K=[],a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),e=new THREE.Vector3(),f=new THREE.Vector3(),col=new THREE.Color(),seen=new Set(),V=[a,b,c];
+  g.traverse(o=>{if(!o.isMesh)return;const G=o.geometry,p=G.attributes.position,uv=G.attributes.uv,vc=G.attributes.color,ix=G.index,m=Array.isArray(o.material)?o.material[0]:o.material,cnt=(ix||p).count,smp=m.map&&m.map.image&&uv?texSample(m.map):null;
+    for(let i=0;i<cnt;i+=3){const id=[0,1,2].map(k=>ix?ix.getX(i+k):i+k);V.forEach((v,k)=>{v.fromBufferAttribute(p,id[k]).applyMatrix4(o.matrixWorld);if(q)v.set(Math.round(v.x/q)*q,Math.round(v.y/q)*q,Math.round(v.z/q)*q)});
+      e.subVectors(b,a);f.subVectors(c,a);e.cross(f);const L=e.length();if(L<1e-9)continue;if(q){const h=V.map(v=>v.x.toFixed(3)+v.y.toFixed(3)+v.z.toFixed(3)).sort().join();if(seen.has(h))continue;seen.add(h)}e.divideScalar(L);
+      col.copy(m.color||wgM.color);if(vc)col.multiply(f.set(1,1,1)&&new THREE.Color(vc.getX(id[0]),vc.getY(id[0]),vc.getZ(id[0])));if(smp)smp((uv.getX(id[0])+uv.getX(id[1])+uv.getX(id[2]))/3,(uv.getY(id[0])+uv.getY(id[1])+uv.getY(id[2]))/3,col);
+      for(const v of V){P.push(v.x,v.y,v.z);N.push(e.x,e.y,e.z);K.push(col.r+.012,col.g+.012,col.b+.013)}}});
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('color',new THREE.Float32BufferAttribute(K,3));G.computeBoundingSphere();G.computeBoundingBox();
+  return WGUN[key]={geo:G,info,tris:P.length/9}}
 /* =============== AVISOS =============== */
 function note(t,sub){if(!FX)return;const N=$('#notes'),max=lastDev==='touch'?1:2;N.querySelectorAll('.note').forEach(c=>{if(c.dataset.k===t)c.remove()});   // una sola vez cada título; pocos a la vez
   const d=document.createElement('div');d.className='note';d.dataset.k=t;d.innerHTML=t+(sub?`<small>${sub}</small>`:'');N.appendChild(d);
@@ -1857,16 +1875,21 @@ function botObjM(kind){let o=botPoolM[kind].pop();if(o){o.g.visible=true;return 
   // el material «Main» es la tela del uniforme: cada soldado tiene su copia para teñirla; lo demás se comparte
   let main=null,head=null;const vars={};m.traverse(q=>{if(q.name.startsWith('x_'))vars[q.name.slice(2)]=q;if(q.name==='Head')head=q;if(!q.isMesh)return;q.castShadow=true;q.boundingSphere=botSph;   // esfera fija: así no se dibujan los que quedan fuera de cámara
     if(q.material.name==='Main'){if(!main){main=q.material.clone();main.userData={}}q.material=main}rimify(q.material)});
+  // el arma exacta cuelga del hueso «Gun»
+  let gb=null;m.traverse(q=>{if(q.name==='Gun')gb=q});const wg=new THREE.Mesh(suitG,wgM);wg.rotation.y=Math.PI;wg.castShadow=true;wg.visible=false;rimify(wgM);gb.add(wg);
   const mixer=new THREE.AnimationMixer(m),acts={};for(const c of src.animations)acts[c.name.replace('CharacterArmature|','')]=mixer.clipAction(c);
-  for(const k of['Death','Death_B','HitReact'])if(acts[k]){acts[k].setLoop(THREE.LoopOnce);acts[k].clampWhenFinished=true}
+  for(const k of['Death','Death_B','HitReact','Death_P','Death_B_P','HitReact_P'])if(acts[k]){acts[k].setLoop(THREE.LoopOnce);acts[k].clampWhenFinished=true}
   const bar=new THREE.Group(),bg=new THREE.Mesh(barG,barBg),fg=new THREE.Mesh(barG,barFg);bg.scale.set(.8,.07,1);fg.position.z=.01;bar.position.y=2.12;bar.add(bg,fg);g.add(bar);scene.add(g);
-  return{g,model:kind,mixer,acts,cur:null,main,base:main.color.clone(),vars,head,suit:null,bar,fg}}
+  return{g,model:kind,mixer,acts,cur:null,main,base:main.color.clone(),vars,head,suit:null,wg,pst:'',bar,fg}}
+// empuña el arma wi (null = la genérica de su clase)
+function armSold(o,wi,no){const arma=o.vars.arma;o.pst='';if(no||wi==null){o.wg.visible=false;if(arma)arma.visible=!no;return}
+  const q=worldGun(wi),I=q.info;if(arma)arma.visible=false;o.wg.visible=true;o.wg.geometry=q.geo;o.wg.position.set(0,-.045-I.gripV,-.02-I.gripU);if(o.model==='explorador'&&WEAPONS[wi].type==='pistol')o.pst='_P'}
 // velocidad (m/s) a la que cada ciclo de piernas no patina
 const GAIT={Run:2.8,Run_Gun:2.8,Run_Shoot:1.95,Walk:1,Walk_Shoot:.95};
 function botAnim(b,dt){const o=b.o,a=o.acts,mv=b.mv>.3,sl=b.type===1,tg=b.tg&&!b.vip;if(b.hitA>0)b.hitA-=dt;
-  const want=b.st===2?(b.dfw?'Death_B':'Death'):mv?(tg?(sl?'Walk_Shoot':'Run_Shoot'):sl?'Walk':'Run_Gun'):b.hitA>0?'HitReact':tg?'Idle_Shoot':'Idle';
+  let want=b.st===2?(b.dfw?'Death_B':'Death'):mv?(tg?(sl?'Walk_Shoot':'Run_Shoot'):sl?'Walk':'Run_Gun'):b.hitA>0?'HitReact':tg?'Idle_Shoot':'Idle';const ga=GAIT[want];if(o.pst&&a[want+o.pst])want+=o.pst;
   if(o.cur!==want&&a[want]){const f=b.st===2?.08:.15;a[want].reset().fadeIn(f).play();if(o.cur&&a[o.cur])a[o.cur].fadeOut(f);o.cur=want}
-  if(GAIT[want])a[want].timeScale=Math.max(.8,Math.min(1.75,(sl?1.7/1.25:b.team===0?3.8:area===2||area===4?3.9:3)*(b.pers?b.pers.spd:1)/GAIT[want]));
+  if(ga)a[want].timeScale=Math.max(.8,Math.min(1.75,(sl?1.7/1.25:b.team===0?3.8:area===2||area===4?3.9:3)*(b.pers?b.pers.spd:1)/ga));
   // los que aún no han entrado en la misión y están lejos no gastan animación
   if(b.st===1&&(b.x-px)*(b.x-px)+(b.z-pz)*(b.z-pz)>4900&&asleep(b))return;o.mixer.update(dt)}
 // clase de soldado según lo que es y el arma que lleva
@@ -1876,13 +1899,13 @@ function botKind(q){if(q.boss||q.vip)return'jefe';if(q.type===1)return'pesado';i
 // uniforme de los enemigos según el terreno [tropa, pesado]; sin entrada, el color de serie
 const UNIF={estate:[0x6a4a3c],city:[0x74504a],fort:[0x6e5a44],snow:[0xd2d8de,0xaab2ba],desert:[0xb89a66,0x8f7a55],moon:[0xccd2d8,0xaab2ba]},uC=new THREE.Color();
 // cada jefe de misión: color del abrigo y piezas visibles del modelo
-const BOSSV=[[0x3c4a68,'galones bigote arma'],[0x4a3f58,'gorra gafas bigote galones arma'],[0x5a6038,'gorra barba galones arma'],[0x3f5a3a,'boina bigote galones arma'],[0x5a6a78,'ushanka barba galones arma'],[0xb08a52,'turbante barba galones arma'],[0xc8ccd4,'mono galones arma'],[0x26406e,'gorra barbab galones arma'],[0x7a2a78,'cresta arma'],[0xa8401e,'melena gafas arma']],VIPV=[0xe8ebee,'mono gafas'];
+const BOSSV=[[0x3c4a68,'galones bigote'],[0x4a3f58,'gorra gafas bigote galones'],[0x5a6038,'gorra barba galones'],[0x3f5a3a,'boina bigote galones'],[0x5a6a78,'ushanka barba galones'],[0xb08a52,'turbante barba galones'],[0xc8ccd4,'mono galones'],[0x26406e,'gorra barbab galones'],[0x7a2a78,'cresta'],[0xa8401e,'melena gafas']],VIPV=[0xe8ebee,'mono gafas'];
 const suitG=new THREE.SphereGeometry(.215,18,12),suitM=new THREE.MeshStandardMaterial({color:0xbfe0ff,transparent:true,opacity:.2,roughness:.08,metalness:.2,depthWrite:false});
 const envNow=()=>area===3&&stMap?stMap.thm:'';
 function dressSold(o,q,thm){const v=q.vip?VIPV:BOSSV[stIdx]||BOSSV[1],u=UNIF[thm];o.mixer.stopAllAction();o.cur=null;
-  if(o.model==='jefe'){uC.set(v[0]);const on=v[1].split(' ');for(const k in o.vars)o.vars[k].visible=on.includes(k)&&!(q.noGun&&k==='arma')}
+  if(o.model==='jefe'){uC.set(v[0]);const on=v[1].split(' ');for(const k in o.vars)o.vars[k].visible=on.includes(k)}
   else if(q.mat===BM.ally)uC.set(0x3c6888);else if(q.mat)uC.copy(q.mat.color);else if(u&&(o.model!=='pesado'||u[1]))uC.set(o.model==='pesado'?u[1]:u[0]);else uC.copy(o.base);
-  o.main.color.copy(uC);
+  armSold(o,q.wi,q.noGun||q.vip);o.main.color.copy(uC);
   // en la Luna, todos con burbuja de cristal (el pesado ya lleva casco cerrado)
   const sp=thm==='moon'&&o.model!=='pesado';if(sp&&!o.suit){o.suit=new THREE.Mesh(suitG,suitM);o.suit.position.set(0,.13,0);o.head.add(o.suit)}if(o.suit)o.suit.visible=sp}
 function freeBot(o){o.g.visible=false;(o.model?botPoolM[o.model]:botPool).push(o)}
@@ -2319,10 +2342,12 @@ const WMC={pis:{fire:1,dmg:1,acc:1},smg:{fire:.65,dmg:.7,acc:.95},ar:{fire:.9,dm
 const wmOf=wi=>{const w=WEAPONS[wi];if(w.type==='shotgun')return{fire:1.7,dmg:2,acc:1,near:1};if(w.type==='minigun')return{fire:.3,dmg:.45,acc:.8};return WMC[w.ck]||WMC.ar};
 const wmAcc=(b,d)=>{const m=b.wm;if(!m)return 1;let a=m.acc;if(m.near&&d>9)a*=.5;if(m.far)a*=d<8?.75:1.15;return a};
 // ---------- armas del suelo (historia y multijugador): el enemigo suelta la suya al caer ----------
-var drops=[];const DROP_COL={pis:0x9aa0a6,smg:0x6fbf6f,ar:0x5aa0e0,lmg:0xe0a040,sn:0xb070e0,esp:0xc08050},dropG=new THREE.BoxGeometry(.7,.1,.22),beamG=new THREE.CylinderGeometry(.18,.18,1.6,10,1,true),dropMats={};
+var drops=[];const DROP_COL={pis:0x9aa0a6,smg:0x6fbf6f,ar:0x5aa0e0,lmg:0xe0a040,sn:0xb070e0,esp:0xc08050},dropG=new THREE.BoxGeometry(.7,.1,.22),beamG=new THREE.CylinderGeometry(.045,.045,1.6,8,1,true),dropMats={};
 function dropWeapon(b){if(b.wi==null||(area!==2&&area!==3))return;const w=WEAPONS[b.wi],col=w.type==='shotgun'?DROP_COL.esp:(DROP_COL[w.ck]||0xffffff);
-  if(!dropMats[col])dropMats[col]=[new THREE.MeshStandardMaterial({color:col,roughness:.4,metalness:.5,emissive:col,emissiveIntensity:.35}),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false,fog:false})];
-  const g=new THREE.Group(),bx=new THREE.Mesh(dropG,dropMats[col][0]),bm=new THREE.Mesh(beamG,dropMats[col][1]);bx.position.y=.25;bm.position.y=.9;g.add(bx,bm);g.position.set(b.x,b.y,b.z);scene.add(g);
+  if(!dropMats[col])dropMats[col]=[new THREE.MeshStandardMaterial({color:col,roughness:.4,metalness:.5,emissive:col,emissiveIntensity:.35}),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false,fog:false})];
+  const g=new THREE.Group(),q=worldGun(b.wi),bb=q.geo.boundingBox,bx=new THREE.Group(),wm=new THREE.Mesh(q.geo,wgM),bm=new THREE.Mesh(beamG,dropMats[col][1]);wm.castShadow=true;wm.position.set(0,-(bb.min.y+bb.max.y)/2,-(bb.min.z+bb.max.z)/2);bx.add(wm);bx.rotation.z=.5;bx.position.y=.25;bm.position.y=.9;
+  if(b.o.wg)b.o.wg.visible=false;   // ya no la lleva en la mano: está en el suelo
+  g.add(bx,bm);g.position.set(b.x,b.y,b.z);scene.add(g);
   drops.push({wi:b.wi,x:b.x,z:b.z,y:b.y,g,name:w.name});while(drops.length>14)scene.remove(drops.shift().g);
   tip('drops','Armas del suelo','Los enemigos sueltan su arma al caer: acércate y pulsa '+kk('E','A')+' para cogerla')}
 function clearDrops(){while(drops.length)scene.remove(drops.pop().g)}
@@ -2345,7 +2370,7 @@ const cine={on:false,lines:[],i:0,t:0,txt:'',set:0,who:{},actors:[],shot:0,k:1,f
 function startStory(i){stIdx=i;const q=tempProfile(STORY[i].weapon);S=q;mode='st';wipeWorld();S.ammo=magSize();started=true;state='play';travel(3);hud();$('#mm').classList.add('off');cineStart(i)}
 function cineStart(i){const c=STORY[i];Object.assign(cine,{on:true,lines:c.intro,i:0,t:0,set:c.cine,who:{},shot:0,k:1,from:null,to:null,cur:null});state='cine';kb.fire=kb.ads=false;
   CINESETS.forEach((g,k)=>g.visible=k===c.cine);
-  {const th=(OMAPS[c.map]||{}).thm;CINE_ACT[c.cine].forEach((a,n)=>{const o=botObj(a[0]==='hazmat'?(n?'pesado':'jefe'):n%3===2?'explorador':'asalto');if(o.model){dressSold(o,{boss:1,noGun:1},th);if(o.acts.Idle){o.acts.Idle.reset().play();o.acts.Idle.time=n*.43}}o.bar.visible=false;o.g.visible=true;o.g.scale.setScalar(a[4]);o.g.position.set(a[1],a[2],a[3]);o.g.rotation.set(0,PI,0);cine.actors.push(o)})}
+  {const th=(OMAPS[c.map]||{}).thm;CINE_ACT[c.cine].forEach((a,n)=>{const o=botObj(a[0]==='hazmat'?(n?'pesado':'jefe'):n%3===2?'explorador':'asalto');if(o.model){dressSold(o,{boss:1,noGun:n===0},th);if(o.acts.Idle){o.acts.Idle.reset().play();o.acts.Idle.time=n*.43}}o.bar.visible=false;o.g.visible=true;o.g.scale.setScalar(a[4]);o.g.position.set(a[1],a[2],a[3]);o.g.rotation.set(0,PI,0);cine.actors.push(o)})}
   $('#cine').classList.add('on');cineLine();cineShot(0)}
 function cineLine(){const [who,txt]=cine.lines[cine.i];cine.txt=txt;cine.t=0;
   const w=$('#cwho');if(who){if(!(who in cine.who))cine.who[who]=cine.col[Object.keys(cine.who).length%cine.col.length];w.textContent=who;w.style.color=cine.who[who]}else w.textContent='';
@@ -2523,7 +2548,7 @@ function imRespawn(){if(imB()==='duel')imRound(true);else if(imB()==='ffa'||im.m
 // muerte (todos los modos): viendo caer a tu personaje en tercera persona; al acabar se ejecuta cb (reaparecer, fin de misión…)
 let deadT=0,deadDur=1,deadCb=null,imDeath=null;
 function deathStart(cb,dur){imDeathClear();deadDur=dur||1.5;deadT=deadDur;deadCb=cb||null;kb.fire=false;kb.ads=false;gst='ready';const o=botObj('asalto');
-  if(o.model){dressSold(o,{mat:BM.ally},envNow());if(o.acts.Death)o.acts.Death.reset().play()}
+  if(o.model){dressSold(o,{mat:BM.ally,wi:S.weapon},envNow());if(o.acts.Death)o.acts.Death.reset().play()}
   else{for(const q of[o.torso,o.legL,o.legR,o.armL,o.armR])q.material=BM.ally;o.padL.visible=o.padR.visible=o.visor.visible=false}
   o.bar.visible=false;o.g.visible=true;o.g.scale.setScalar(1);o.g.position.set(px,pgy,pz);o.g.rotation.set(0,yaw,0);imDeath={o,x:px,z:pz,y:pgy,yaw}}
 function deathEnd(){imDeathClear();const f=deadCb;deadCb=null;if(f)f()}
@@ -3150,7 +3175,7 @@ function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math
   if(state!=='pause'){autoQ(raw);update(dt*k);uiAcc+=dt;if(uiAcc>.06){uiAcc=0;hud();tcHud()}saveAcc+=dt;if(saveAcc>15){saveAcc=0;saveMode()}}render(dt*k)}
 requestAnimationFrame(loop);
 window.G={get S(){return S},set S(v){S=v},update,render,hud,tryFire,keyR,startClean,startReload,buyCal,buyW,buyAtt,buyArm,equip,swapW,buySkill,buyPas,claim,targets,bots,WEAPONS,ATT,ARM,CLS,SK,CH,PAS,CAMOS,COV,skCost,calCost,pasCost,shotDmg,magSize,tArmor,tHP,tReward,fresh,resetRun,medalsFor,
-  chDone:i=>chDone(CH[i]),pasRate,openMenu,closeMenu,menuBack,menuMove,menuAct,nearStation,interact,killBot,startStory,cineNext,get cine(){return cine},jump,kb,get POST(){return POST},ffaPick,setFfa(i){ffaForce=i},get ffaMap(){return ffaMap},get ffa(){return ffa},get stIdx(){return stIdx},get stMap(){return stMap},get info(){return renderer.info},get scene(){return scene},get bots(){return bots},setMp(m){mpMode=m},wvTick,OMAPS,get mis(){return mis},inAir,get drops(){return drops},pickDrop,nearDrop,dropWeapon,enemyWeapon,wmOf,travel,spawnBot,clearBots,flipCoin,bLevel,zone,level,houseOpen,okPos,botOk,segBlocked,mmShow,mmMove,mmAct,mmBack,newGame,pause,save,load,placePlayer,
+  worldGun,chDone:i=>chDone(CH[i]),pasRate,openMenu,closeMenu,menuBack,menuMove,menuAct,nearStation,interact,killBot,startStory,cineNext,get cine(){return cine},jump,kb,get POST(){return POST},ffaPick,setFfa(i){ffaForce=i},get ffaMap(){return ffaMap},get ffa(){return ffa},get stIdx(){return stIdx},get stMap(){return stMap},get info(){return renderer.info},get scene(){return scene},get bots(){return bots},setMp(m){mpMode=m},wvTick,OMAPS,get mis(){return mis},inAir,get drops(){return drops},pickDrop,nearDrop,dropWeapon,enemyWeapon,wmOf,travel,spawnBot,clearBots,flipCoin,bLevel,zone,level,houseOpen,okPos,botOk,segBlocked,mmShow,mmMove,mmAct,mmBack,newGame,pause,save,load,placePlayer,
   get flipT(){return flipT},get gun(){return gun},raw(){renderer.render(scene,camera)},get gst(){return gst},get state(){return state},get area(){return area},get php(){return php},set php(v){php=v},get p(){return{px,pz,yaw,area}},setFX(v){FX=v},play(){if(mode==='menu')mode='sv';started=true;state='play';$('#mm').classList.add('off')},
   pos(x,z,y,p){px=x;pz=z;if(y!==undefined)yaw=y;if(p!==undefined)pitch=p},setArea(a){area=a},setAds(v){kb.ads=v},setModels,loadModels,MODELS,get modelsOn(){return modelsOn},applyGfx,syncSet,get crouch(){return crouch},get hasEnv(){return !!ENV},startSV,startTemp,startInc,toMenu,imStart,imMapSet,STORY,STMAPS,get stIdx(){return stIdx},set stIdx(v){stIdx=v},get stProg(){return stProg},get mis(){return mis},misTick2,imStars,imMult,IM_MS,IM_ACH,imAch,imPrestige,imZoneR,imMech,PERS,IM_BASE,get imDeath2(){return im.tmp},imPick,IM_MAPS,imPreview,playerDown,get deadT(){return deadT},get imShield(){return imShield},imToLobby,lobbyAct,lobbyRender,im,IM_MODES,IM_WEAPONS,IM_HACKS,IMAPS,get incP(){return incP},get imDeath(){return imDeath},get imMap(){return imMap},LOADS,get mode(){return mode},slowMo,banner,get slowT(){return slowT},setNV,mis,ffa,feed,mkBot,misLeft,groundY,AREAS,get dark(){return dark},get sprint(){return sprint},get pgy(){return pgy},setCrouch(v){kb.crouch=v},setTouch,tc,tcHud,jump,get eye(){return eyeH()},padTest(dt){pollPad(dt)},key(c,d){dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c}))},
   aim(t,off,h){const dx=t.x+(off||0)-px,dy=(h!==undefined?h:t.y)-eyeH(),dz=t.z-pz;yaw=Math.atan2(-dx,-dz);pitch=Math.atan2(dy,Math.hypot(dx,dz));kick=0;bloom=0;moving=0}};

@@ -201,7 +201,7 @@ function clips(g){const A=AIM(g),L=LOW(g),bl=g.pistol?-6:-26,bob=(G0,y,x=0,rx=0)
    HitReact:[.42,8,u=>{const k=sin(PI*u**.6);return{...stand({d:.05}),hips:[-.02*k,.92-.03*k,-.05*k],sp:eu(5-12*k,bl*.4+14*k,0),ch:eu(4-14*k,bl*.6+14*k,-5*k),headW:eu(-14*k,-16*k,-6*k),gun:{p:add(A.p,[.02*k,-.1*k,-.05*k]),r:[22*k,18*k,0]}}}],
    Death:[1.05,18,death(true)],Death_B:[1.05,18,death(false)]}}
 // ---------- exportación GLB ----------
-function build(name){const C=CLS[name];parts=[];C.make();if(name==='jefe')TAG='arma';const g=GUN[C.gun](),MS={};TAG='';let tris=0;
+function build(name){const C=CLS[name];parts=[];C.make();TAG='arma';const g=GUN[C.gun](),MS={};TAG='';let tris=0;
   const key=p=>p.map(v=>Math.round(v*2e4)).join();
   for(const P of parts){const at2=new Map(),fn=P.tris.map(t=>nrm(cross(sub(t[1].p,t[0].p),sub(t[2].p,t[0].p))));P.tris.forEach((t,f)=>{for(let i=0;i<3;i++){const k=key(t[i].p);(at2.get(k)||at2.set(k,[]).get(k)).push(f)}});const ms=MS[P.tag]=MS[P.tag]||{},M=ms[P.mat]=ms[P.mat]||{pos:[],nor:[],col:[],jt:[],wt:[],idx:[],map:new Map()};
     P.tris.forEach((t,f)=>{tris++;for(let i=0;i<3;i++){let n=[0,0,0];for(const o of at2.get(key(t[i].p)))if(dot(fn[o],fn[f])>.72)n=add(n,fn[o]);n=nrm(n);
@@ -212,7 +212,9 @@ function build(name){const C=CLS[name];parts=[];C.make();if(name==='jefe')TAG='a
   const MN=[U,G],tags=Object.keys(MS),meshes=tags.map(t=>({primitives:MN.map((k,i)=>[MS[t][k],i]).filter(q=>q[0]).map(([M,i])=>{return{attributes:{POSITION:put(M.pos,Float32Array,34962,5126,'VEC3',mm(M.pos,3)),NORMAL:put(M.nor,Float32Array,34962,5126,'VEC3'),COLOR_0:put(M.col,Float32Array,34962,5126,'VEC3'),JOINTS_0:put(M.jt,Uint8Array,34962,5121,'VEC4'),WEIGHTS_0:put(M.wt,Float32Array,34962,5126,'VEC4')},indices:put(M.idx,Uint16Array,34963,5123,'SCALAR'),material:i}})}));
   const ibm=put(J.flatMap(j=>[1,0,0,0,0,1,0,0,0,0,1,0,...mul(j[2],-1),1]),Float32Array,null,5126,'MAT4');
   const nodes=[{name:'CharacterArmature',children:[1]},...J.map((j,i)=>{const ch=J.map((q,k)=>q[1]===j[0]?k+1:0).filter(Boolean);return{name:j[0],translation:j[1]?sub(j[2],JP[j[1]]):j[2],...(ch.length?{children:ch}:{})}}),...tags.map((t,i)=>({name:t?'x_'+t:'Soldado',mesh:i,skin:0}))];
-  const animations=Object.entries(clips(g)).map(([nm,[dur,n,fn]])=>{const t=[],tr={},sm=[],chn=[];for(let i=0;i<=n;i++){t.push(dur*i/n);const r=solve(fn(i/n),g);for(const[j] of J){const a=tr[j]=tr[j]||[];let q=r[j];const p=a.slice(-4);if(p.length&&p[0]*q[0]+p[1]*q[1]+p[2]*q[2]+p[3]*q[3]<0)q=mul([...q],-1).concat(-q[3]).slice(0,4);a.push(...q)}(tr._h=tr._h||[]).push(...r._hipT);(tr._g=tr._g||[]).push(...r._gunT)}
+  // el explorador también sabe llevar pistola: mismas animaciones con otra postura («_P»)
+  const CL=Object.entries(clips(g)).map(([k,v])=>[k,v,g]);if(name==='explorador'){const pg={fore:[.028,-.045,.005],pistol:1};for(const[k,v]of Object.entries(clips(pg)))if(!/Walk|Duck|^Run$/.test(k))CL.push([k+'_P',v,pg])}
+  const animations=CL.map(([nm,[dur,n,fn],g])=>{const t=[],tr={},sm=[],chn=[];for(let i=0;i<=n;i++){t.push(dur*i/n);const r=solve(fn(i/n),g);for(const[j] of J){const a=tr[j]=tr[j]||[];let q=r[j];const p=a.slice(-4);if(p.length&&p[0]*q[0]+p[1]*q[1]+p[2]*q[2]+p[3]*q[3]<0)q=mul([...q],-1).concat(-q[3]).slice(0,4);a.push(...q)}(tr._h=tr._h||[]).push(...r._hipT);(tr._g=tr._g||[]).push(...r._gunT)}
     if(Object.values(tr).some(a=>a.some(v=>!isFinite(v))))throw Error('NaN en '+nm);
     const ti=put(t,Float32Array,null,5126,'SCALAR',mm(t,1)),ch=(node,path,arr,ty)=>{sm.push({input:ti,output:put(arr,Float32Array,null,5126,ty),interpolation:'LINEAR'});chn.push({sampler:sm.length-1,target:{node,path}})};
     for(const[j] of J)ch(JI[j]+1,'rotation',tr[j],'VEC4');ch(1,'translation',tr._h,'VEC3');ch(JI.Gun+1,'translation',tr._g,'VEC3');return{name:'CharacterArmature|'+nm,samplers:sm,channels:chn}});
